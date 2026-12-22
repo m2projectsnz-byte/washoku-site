@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const recipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+---
+
+<Base title="Washoku at Home — Japanese Home Cooking Recipes">
+  <h1>Japanese home cooking, made simple</h1>
+  <p class="meta">Everyday recipes from Japan, with substitutes for ingredients you can find abroad.</p>
+
+  {recipes.map((r) => (
+    <article class="card">
+      <h2><a href={`/recipes/${r.id}/`}>{r.data.title}</a></h2>
+      <p class="meta">
+        <span class="tag">{r.data.category}</span>
+        {r.data.prepMinutes + r.data.cookMinutes} min · serves {r.data.servings}
+      </p>
+      <p>{r.data.description}</p>
+    </article>
+  ))}
+</Base>

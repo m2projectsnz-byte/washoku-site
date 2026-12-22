@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes', ({ data }) => !data.draft);
+  return recipes.map((recipe) => ({
+    params: { slug: recipe.id },
+    props: { recipe },
+  }));
+}
+
+const { recipe } = Astro.props;
+const d = recipe.data;
+const { Content } = await render(recipe);
+
+const iso = (m: number) => `PT${m}M`;
+
+// Google検索のレシピ表示(リッチリザルト)用の構造化データ
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString().slice(0, 10),
+  prepTime: iso(d.prepMinutes),
+  cookTime: iso(d.cookMinutes),
+  totalTime: iso(d.prepMinutes + d.cookMinutes),
+  recipeYield: `${d.servings} servings`,
+  recipeCategory: d.category,
+  recipeCuisine: 'Japanese',
+  recipeIngredient: d.ingredients.map((i) => `${i.amount} ${i.item}`),
+  recipeInstructions: d.steps.map((s) => ({ '@type': 'HowToStep', text: s })),
+};
+---
+
+<Base title={`${d.title} — Washoku at Home`} description={d.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <h1>{d.title}{d.titleJa && <span class="meta"> ({d.titleJa})</span>}</h1>
+  <p class="meta">
+    Prep {d.prepMinutes} min · Cook {d.cookMinutes} min · Serves {d.servings}
+  </p>
+  <p>{d.description}</p>
+
+  <h2>Ingredients</h2>
+  <ul class="ingredients">
+    {d.ingredients.map((i) => (
+      <li>
+        {i.amount} {i.item}
+        {i.note && <span class="meta"> — {i.note}</span>}
+      </li>
+    ))}
+  </ul>
+
+  <h2>Instructions</h2>
+  <ol class="steps">
+    {d.steps.map((s) => <li>{s}</li>)}
+  </ol>
+
+  {d.substitutes.length > 0 && (
+    <>
+      <h2>Substitutions</h2>
+      <ul>{d.substitutes.map((s) => <li>{s}</li>)}</ul>
+    </>
+  )}
+
+  {d.allergens.length > 0 && (
+    <p class="meta"><strong>Allergens:</strong> {d.allergens.join(', ')}</p>
+  )}
+
+  <Content />
+</Base>
