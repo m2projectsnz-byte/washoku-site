@@ -44,6 +44,8 @@ const rows = [
               <a href={`/recipes/${r.id}/`} class="card-link">
                 <div class="card-thumb">
   {r.data.image ? (
+   <div class="card-thumb">
+  {r.data.image ? (
     <img
       src={r.data.image}
       alt={r.data.title}
