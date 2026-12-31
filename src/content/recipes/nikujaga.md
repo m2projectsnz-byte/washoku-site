@@ -1,6 +1,7 @@
 ---
 title: "Nikujaga (Simmered Beef and Potatoes)"
 titleJa: "ほっこり肉じゃが"
+image: "/images/nikujaga.jpg"
 description: "A comforting one-pot stew of tender potatoes, onions, carrots, and thinly sliced beef in sweet soy broth."
 date: 2026-12-26
 servings: 3
