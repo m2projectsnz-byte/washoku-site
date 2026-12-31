@@ -2,128 +2,97 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-const recipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const allRecipes = await getCollection('recipes', ({ data }) => !data.draft);
 
-// レシピデータからカテゴリ一覧を自動抽出
-const categories = ['All', ...new Set(recipes.map((r) => r.data.category).filter(Boolean))];
+// 上段：最新 3つ（日付が新しい順）
+const latestRecipes = [...allRecipes]
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+// 中段：人気 3つ（Markdown側に popular: true があるものを優先、なければ上位から補完）
+const popularTagged = allRecipes.filter((r) => r.data.popular);
+const popularRecipes = (popularTagged.length > 0 ? popularTagged : allRecipes).slice(0, 3);
+
+// 下段：初心者向け 3つ（Markdown側に beginner: true があるもの、または調理時間30分以内を抽出）
+const beginnerTagged = allRecipes.filter(
+  (r) => r.data.beginner || (r.data.prepMinutes + r.data.cookMinutes) <= 30
+);
+const beginnerRecipes = (beginnerTagged.length > 0 ? beginnerTagged : allRecipes).slice(0, 3);
+
+const sections = [
+  { id: 'latest', title: '最新の和食レシピ', subtitle: '新しく追加された家庭料理', items: latestRecipes },
+  { id: 'popular', title: '人気の定番レシピ', subtitle: '海外でも特に作られている一皿', items: popularRecipes },
+  { id: 'beginner', title: '初心者向け・簡単レシピ', subtitle: '身近な食材・短時間で作れる入門編', items: beginnerRecipes },
+];
 ---
 
 <Base title="Washoku at Home — Japanese Home Cooking Recipes">
-  <section class="hero">
-    <h1>家にある食材で、シンプル和食</h1>
-    <p class="meta">海外のキッチンでも作りやすい、代替食材メモ付きの定番日本家庭料理レシピ</p>
+  <main class="lp-center">
+    <section class="hero">
+      <h1>家にある食材で、シンプル和食</h1>
+      <p class="meta">海外のキッチンでも作りやすい、代替食材メモ付きの定番日本家庭料理レシピ</p>
+    </section>
 
-    <div class="controls">
-      <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="料理名・キーワードで検索（例：Teriyaki, chicken, 15...）"
-      />
-      <div class="tags" id="tagContainer">
-        {categories.map((cat, idx) => (
-          <button
-            type="button"
-            class={`tag-btn ${idx === 0 ? 'active' : ''}`}
-            data-category={cat}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-    </div>
-  </section>
+    {sections.map((sec) => (
+      <section class="trend-row" aria-labelledby={sec.id}>
+        <div class="row-header">
+          <h2 id={sec.id}>{sec.title}</h2>
+          <span class="row-sub">{sec.subtitle}</span>
+        </div>
 
-  <div class="recipe-grid" id="recipeGrid">
-    {recipes.map((r) => (
-      <article
-        class="card recipe-card"
-        data-category={r.data.category || ''}
-        data-search={`${r.data.title} ${r.data.description} ${r.data.category}`.toLowerCase()}
-      >
-        <h2><a href={`/recipes/${r.id}/`}>{r.data.title}</a></h2>
-        <p class="meta">
-          <span class="tag">{r.data.category}</span>
-          {r.data.prepMinutes + r.data.cookMinutes} min · serves {r.data.servings}
-        </p>
-        <p>{r.data.description}</p>
-      </article>
+        <div class="grid-3">
+          {sec.items.map((r) => (
+            <article class="card">
+              <h3><a href={`/recipes/${r.id}/`}>{r.data.title}</a></h3>
+              <p class="meta">
+                <span class="tag">{r.data.category}</span>
+                {r.data.prepMinutes + r.data.cookMinutes} min · serves {r.data.servings}
+              </p>
+              <p>{r.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
     ))}
-  </div>
+  </main>
 </Base>
 
 <style>
+  .lp-center {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+  }
   .hero {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2.2rem;
   }
-  .controls {
-    margin-top: 1rem;
+  .trend-row {
+    margin-bottom: 2.5rem;
+  }
+  .row-header {
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
     gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid #e5e2dc;
+    padding-bottom: 0.4rem;
   }
-  .search-box {
-    width: 100%;
-    padding: 0.65rem 0.9rem;
-    font-size: 1rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-sizing: border-box;
+  .row-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
   }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .tag-btn {
-    background: #f4f4f4;
-    border: 1px solid #ddd;
-    border-radius: 999px;
-    padding: 0.3rem 0.85rem;
+  .row-sub {
     font-size: 0.85rem;
-    cursor: pointer;
+    color: #666;
   }
-  .tag-btn.active {
-    background: #b83b2a;
-    color: #fff;
-    border-color: #b83b2a;
-  }
-  .recipe-grid {
+  .grid-3 {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
   }
-</style>
-
-<script>
-  const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
-  const tagButtons = document.querySelectorAll<HTMLButtonElement>('.tag-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.recipe-card');
-
-  let activeCategory = 'All';
-
-  function filterRecipes() {
-    const query = (searchInput?.value || '').trim().toLowerCase();
-
-    cards.forEach((card) => {
-      const cat = card.dataset.category || '';
-      const text = card.dataset.search || '';
-      const matchCat = activeCategory === 'All' || cat === activeCategory;
-      const matchText = !query || text.includes(query);
-      card.style.display = matchCat && matchText ? '' : 'none';
-    });
+  @media (max-width: 768px) {
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
   }
-
-  tagButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tagButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCategory = btn.dataset.category || 'All';
-      filterRecipes();
-    });
-  });
-
-  searchInput?.addEventListener('input', filterRecipes);
-</script>
+</style>
