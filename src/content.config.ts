@@ -27,3 +27,12 @@ const recipes = defineCollection({
 });
 
 export const collections = { recipes };
+
+// 例：src/content.config.ts の schema 部分
+schema: z.object({
+  title: z.string(),
+  titleJa: z.string().optional(),
+  image: z.string().optional(), // ← ★この1行を追加する
+  description: z.string(),
+  // ...（他の項目はそのまま）
+}),
