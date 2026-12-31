@@ -1,6 +1,7 @@
 ---
 title: "Pan-Seared Teriyaki Chicken"
 titleJa: "基本の照り焼きチキン"
+image: "/images/teriyaki-chicken.jpg"
 description: "Juicy pan-seared chicken glazed in a sweet and savory soy sauce reduction. Ready in 15 minutes."
 date: 2026-12-30
 servings: 2
