@@ -5,20 +5,125 @@ import Base from '../layouts/Base.astro';
 const recipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
+
+// レシピデータからカテゴリ一覧を自動抽出
+const categories = ['All', ...new Set(recipes.map((r) => r.data.category).filter(Boolean))];
 ---
 
 <Base title="Washoku at Home — Japanese Home Cooking Recipes">
-  <h1>Japanese home cooking, made simple</h1>
-  <p class="meta">Everyday recipes from Japan, with substitutes for ingredients you can find abroad.</p>
+  <section class="hero">
+    <h1>家にある食材で、シンプル和食</h1>
+    <p class="meta">海外のキッチンでも作りやすい、代替食材メモ付きの定番日本家庭料理レシピ</p>
 
-  {recipes.map((r) => (
-    <article class="card">
-      <h2><a href={`/recipes/${r.id}/`}>{r.data.title}</a></h2>
-      <p class="meta">
-        <span class="tag">{r.data.category}</span>
-        {r.data.prepMinutes + r.data.cookMinutes} min · serves {r.data.servings}
-      </p>
-      <p>{r.data.description}</p>
-    </article>
-  ))}
+    <div class="controls">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="料理名・キーワードで検索（例：Teriyaki, chicken, 15...）"
+      />
+      <div class="tags" id="tagContainer">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`tag-btn ${idx === 0 ? 'active' : ''}`}
+            data-category={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="recipe-grid" id="recipeGrid">
+    {recipes.map((r) => (
+      <article
+        class="card recipe-card"
+        data-category={r.data.category || ''}
+        data-search={`${r.data.title} ${r.data.description} ${r.data.category}`.toLowerCase()}
+      >
+        <h2><a href={`/recipes/${r.id}/`}>{r.data.title}</a></h2>
+        <p class="meta">
+          <span class="tag">{r.data.category}</span>
+          {r.data.prepMinutes + r.data.cookMinutes} min · serves {r.data.servings}
+        </p>
+        <p>{r.data.description}</p>
+      </article>
+    ))}
+  </div>
 </Base>
+
+<style>
+  .hero {
+    margin-bottom: 1.5rem;
+  }
+  .controls {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .search-box {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag-btn {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .tag-btn.active {
+    background: #b83b2a;
+    color: #fff;
+    border-color: #b83b2a;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('searchInput') as HTMLInputElement | null;
+  const tagButtons = document.querySelectorAll<HTMLButtonElement>('.tag-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.recipe-card');
+
+  let activeCategory = 'All';
+
+  function filterRecipes() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+
+    cards.forEach((card) => {
+      const cat = card.dataset.category || '';
+      const text = card.dataset.search || '';
+      const matchCat = activeCategory === 'All' || cat === activeCategory;
+      const matchText = !query || text.includes(query);
+      card.style.display = matchCat && matchText ? '' : 'none';
+    });
+  }
+
+  tagButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tagButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.category || 'All';
+      filterRecipes();
+    });
+  });
+
+  searchInput?.addEventListener('input', filterRecipes);
+</script>
