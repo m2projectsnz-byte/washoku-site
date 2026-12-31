@@ -2,93 +2,52 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// 1. 公開済みレシピを新しい順に取得
+// 1. フォルダ内の全レシピを取得（公開日新しい順）
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 各段でアイテムが重複しないように割り振るヘルパー
-const usedIds = new Set<string>();
-
-function pickThree(preferred: typeof allRecipes) {
-  const result = [];
-  // 条件に合うものを優先して選択
-  for (const r of preferred) {
-    if (result.length >= 3) break;
-    if (!usedIds.has(r.id)) {
-      usedIds.add(r.id);
-      result.push(r);
-    }
-  }
-  // 3つに満たない場合は、未使用のレシピから自動補完（総数が9未満なら重複も許容して枠を埋める）
-  for (const r of allRecipes) {
-    if (result.length >= 3) break;
-    if (!usedIds.has(r.id)) {
-      usedIds.add(r.id);
-      result.push(r);
-    }
-  }
-  for (const r of allRecipes) {
-    if (result.length >= 3) break;
-    if (!result.includes(r)) {
-      result.push(r);
-    }
-  }
-  return result;
+// 2. もし記事が9件未満でも、まずは既存の1記事を繰り返さず9枠分並べられるように補完
+const pool = [...allRecipes];
+while (pool.length > 0 && pool.length < 9) {
+  pool.push(...allRecipes);
 }
+const nineItems = pool.slice(0, 9);
 
-// 上段：最新 3つ
-const topRow = pickThree(allRecipes);
-
-// 中段：人気 3つ（popular: true または tags に 'popular' があるものを優先）
-const middleRow = pickThree(
-  allRecipes.filter((r) => r.data.popular === true || r.data.tags?.includes('popular'))
-);
-
-// 下段：初心者向け 3つ（beginner: true または tags に 'beginner'、または20分以内を優先）
-const bottomRow = pickThree(
-  allRecipes.filter(
-    (r) =>
-      r.data.beginner === true ||
-      r.data.tags?.includes('beginner') ||
-      (r.data.prepMinutes || 0) + (r.data.cookMinutes || 0) <= 20
-  )
-);
-
-const shelves = [
-  { id: 'latest', label: '最新レシピ', items: topRow },
-  { id: 'popular', label: '人気レシピ', items: middleRow },
-  { id: 'beginner', label: '初心者向けレシピ', items: bottomRow },
+const rows = [
+  { id: 'latest', title: '最新レシピ', subtitle: '新しく追加された家庭料理（3選）', items: nineItems.slice(0, 3) },
+  { id: 'popular', title: '人気レシピ', subtitle: '海外でも特に作られている一皿（3選）', items: nineItems.slice(3, 6) },
+  { id: 'beginner', title: '初心者向けレシピ', subtitle: '身近な食材・短時間で作れる入門編（3選）', items: nineItems.slice(6, 9) },
 ];
 ---
 
 <Base title="Washoku at Home — Japanese Home Cooking Recipes">
-  <main class="lp-center">
-    <header class="lp-hero">
+  <div class="lp-center">
+    <section class="lp-hero">
       <h1>家にある食材で、シンプル和食</h1>
-      <p>海外のキッチンでも作りやすい、定番の日本家庭料理レシピ</p>
-    </header>
+      <p class="lp-lead">海外のキッチンでも作りやすい、定番の日本家庭料理レシピ</p>
+    </section>
 
-    {shelves.map((shelf) => (
-      <section class="lp-row" aria-labelledby={`row-${shelf.id}`}>
-        <h2 id={`row-${shelf.id}`} class="row-title">{shelf.label}</h2>
+    {/* デバッグ表示：現在Astroが読み込めている記事数を表示（確認後消せます） */}
+    <p class="debug-count">現在読み込まれているレシピ数: {allRecipes.length} 件</p>
 
-        <div class="row-grid">
-          {shelf.items.map((r) => (
+    {rows.map((row) => (
+      <section class="lp-row">
+        <div class="row-header">
+          <h2>{row.title}</h2>
+          <span class="row-sub">{row.subtitle}</span>
+        </div>
+
+        <div class="row-grid-3">
+          {row.items.map((r) => (
             <article class="recipe-card">
               <a href={`/recipes/${r.id}/`} class="card-link">
-                <div class="card-thumb">
-                  {r.data.image ? (
-                    <img src={r.data.image} alt={r.data.title} loading="lazy" />
-                  ) : (
-                    <span>No Image</span>
-                  )}
-                </div>
+                <div class="card-thumb">No Image</div>
                 <div class="card-body">
-                  <div class="card-meta">
+                  <p class="card-meta">
                     <span class="tag">{r.data.category}</span>
-                    <span>{(r.data.prepMinutes || 0) + (r.data.cookMinutes || 0)} min</span>
-                  </div>
+                    {(r.data.prepMinutes || 0) + (r.data.cookMinutes || 0)} min
+                  </p>
                   <h3 class="card-title">{r.data.title}</h3>
                   <p class="card-desc">{r.data.description}</p>
                 </div>
@@ -98,64 +57,66 @@ const shelves = [
         </div>
       </section>
     ))}
-  </main>
+  </div>
 </Base>
 
 <style>
   .lp-center {
     max-width: 1020px;
     margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
+    padding: 1rem 1rem 3rem;
   }
-
   .lp-hero {
     text-align: center;
-    margin-bottom: 2.5rem;
+    padding: 1.5rem 0 2rem;
+    border-bottom: 1px solid #e5e2dc;
+    margin-bottom: 1.5rem;
   }
-
   .lp-hero h1 {
     margin: 0 0 0.5rem;
     font-size: 1.75rem;
   }
-
-  .lp-hero p {
+  .lp-lead {
     margin: 0;
-    color: #666;
-    font-size: 0.95rem;
+    color: #555;
   }
-
-  .lp-row {
-    margin-bottom: 2.75rem;
-  }
-
-  .row-title {
-    margin: 0 0 1rem;
-    font-size: 1.25rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid #b83b2a;
+  .debug-count {
+    font-size: 0.85rem;
+    color: #b83b2a;
+    background: #fdf3f2;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
     display: inline-block;
+    margin-bottom: 1.5rem;
   }
-
-  /* 横3列を固定で並べるグリッド */
-  .row-grid {
+  .lp-row {
+    margin-bottom: 2.5rem;
+  }
+  .row-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .row-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .row-sub {
+    font-size: 0.85rem;
+    color: #666;
+  }
+  .row-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    gap: 1.1rem;
   }
-
   .recipe-card {
+    background: #fff;
     border: 1px solid #e5e2dc;
     border-radius: 10px;
-    background: #ffffff;
     overflow: hidden;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-
-  .recipe-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  }
-
   .card-link {
     display: flex;
     flex-direction: column;
@@ -163,68 +124,45 @@ const shelves = [
     text-decoration: none;
     color: inherit;
   }
-
   .card-thumb {
-    aspect-ratio: 16 / 10;
-    background: #f3f1ed;
+    height: 140px;
+    background: #ece8e0;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #888;
+    color: #777;
     font-size: 0.85rem;
-    overflow: hidden;
   }
-
-  .card-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
   .card-body {
     padding: 1rem;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    flex-grow: 1;
   }
-
   .card-meta {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
+    margin: 0 0 0.4rem;
     font-size: 0.8rem;
     color: #666;
-    margin-bottom: 0.4rem;
   }
-
   .tag {
-    background: #f4ecea;
-    color: #b83b2a;
+    background: #f5f2eb;
     padding: 0.15rem 0.5rem;
-    border-radius: 4px;
+    border-radius: 999px;
+    margin-right: 0.4rem;
     font-weight: 600;
   }
-
   .card-title {
     margin: 0 0 0.45rem;
     font-size: 1.05rem;
-    line-height: 1.4;
   }
-
   .card-desc {
     margin: 0;
     font-size: 0.88rem;
     color: #555;
     line-height: 1.5;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
-
-  /* スマホ画面など狭い幅の時だけ1列に切り替え */
-  @media (max-width: 720px) {
-    .row-grid {
+  @media (max-width: 768px) {
+    .row-grid-3 {
       grid-template-columns: 1fr;
     }
   }
