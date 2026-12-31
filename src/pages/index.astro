@@ -42,7 +42,18 @@ const rows = [
           {row.items.map((r) => (
             <article class="recipe-card">
               <a href={`/recipes/${r.id}/`} class="card-link">
-                <div class="card-thumb">No Image</div>
+                <div class="card-thumb">
+  {r.data.image ? (
+    <img
+      src={r.data.image}
+      alt={r.data.title}
+      style="width: 100%; height: 100%; object-fit: cover; display: block;"
+      loading="lazy"
+    />
+  ) : (
+    'No Image'
+  )}
+</div>
                 <div class="card-body">
                   <p class="card-meta">
                     <span class="tag">{r.data.category}</span>
