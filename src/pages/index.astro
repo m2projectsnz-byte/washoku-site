@@ -7,7 +7,7 @@ const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).s
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 2. もし記事が9件未満でも、まずは既存の1記事を繰り返さず9枠分並べられるように補完
+// 2. 9枠分並べられるように調整
 const pool = [...allRecipes];
 while (pool.length > 0 && pool.length < 9) {
   pool.push(...allRecipes);
@@ -28,9 +28,6 @@ const rows = [
       <p class="lp-lead">海外のキッチンでも作りやすい、定番の日本家庭料理レシピ</p>
     </section>
 
-    {/* デバッグ表示：現在Astroが読み込めている記事数を表示（確認後消せます） */}
-    <p class="debug-count">現在読み込まれているレシピ数: {allRecipes.length} 件</p>
-
     {rows.map((row) => (
       <section class="lp-row">
         <div class="row-header">
@@ -43,19 +40,17 @@ const rows = [
             <article class="recipe-card">
               <a href={`/recipes/${r.id}/`} class="card-link">
                 <div class="card-thumb">
-  {r.data.image ? (
-   <div class="card-thumb">
-  {r.data.image ? (
-    <img
-      src={r.data.image}
-      alt={r.data.title}
-      style="width: 100%; height: 100%; object-fit: cover; display: block;"
-      loading="lazy"
-    />
-  ) : (
-    'No Image'
-  )}
-</div>
+                  {r.data.image ? (
+                    <img
+                      src={r.data.image}
+                      alt={r.data.title}
+                      style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span>No Image</span>
+                  )}
+                </div>
                 <div class="card-body">
                   <p class="card-meta">
                     <span class="tag">{r.data.category}</span>
@@ -83,7 +78,7 @@ const rows = [
     text-align: center;
     padding: 1.5rem 0 2rem;
     border-bottom: 1px solid #e5e2dc;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
   }
   .lp-hero h1 {
     margin: 0 0 0.5rem;
@@ -92,15 +87,6 @@ const rows = [
   .lp-lead {
     margin: 0;
     color: #555;
-  }
-  .debug-count {
-    font-size: 0.85rem;
-    color: #b83b2a;
-    background: #fdf3f2;
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    display: inline-block;
-    margin-bottom: 1.5rem;
   }
   .lp-row {
     margin-bottom: 2.5rem;
@@ -138,13 +124,14 @@ const rows = [
     color: inherit;
   }
   .card-thumb {
-    height: 140px;
+    height: 160px;
     background: #ece8e0;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #777;
     font-size: 0.85rem;
+    overflow: hidden;
   }
   .card-body {
     padding: 1rem;
