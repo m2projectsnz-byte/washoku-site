@@ -3,7 +3,7 @@ title: "Japanese Ginger Pork (Shogayaki)"
 titleJa: "豚の生姜焼き"
 image: "/images/ginger-pork.jpg"
 description: "Thinly sliced pork quickly pan-fried in a fragrant fresh ginger and soy sauce glaze."
-date: 2026-12-29
+date: 2026-12-26
 servings: 2
 prepMinutes: 5
 cookMinutes: 10
