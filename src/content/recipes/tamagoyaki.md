@@ -2,33 +2,34 @@
 title: "Japanese Rolled Omelette (Tamagoyaki)"
 titleJa: "基本のだし巻き卵"
 image: "/images/tamagoyaki.jpg"
-description: "お弁当にも朝食にも大活躍。普通の丸いフライパンで作れる、ふっくらやさしいだし巻き卵。"
+description: "Fluffy, savory-sweet rolled omelette seasoned with dashi. Easily made in a standard round frying pan."
 date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 8
 category: "Side"
-allergens: ["卵", "大豆", "魚介（だし）"]
+allergens: ["egg", "soy", "fish"]
 ingredients:
-  - item: "卵"
-    amount: "3 個"
-  - item: "だし汁"
-    amount: "大さじ 3"
-    note: "水＋顆粒だし少々でも可"
-  - item: "砂糖"
-    amount: "小さじ 2"
-  - item: "薄口醤油（または通常の醤油）"
-    amount: "小さじ 1"
-  - item: "サラダ油"
-    amount: "適量"
+  - item: "Eggs"
+    amount: "3 large"
+  - item: "Dashi stock (だし汁)"
+    amount: "3 tbsp"
+    note: "or 3 tbsp water + a pinch of dashi powder"
+  - item: "Sugar"
+    amount: "2 tsp"
+  - item: "Usukuchi light soy sauce (薄口醤油)"
+    amount: "1 tsp"
+    note: "regular soy sauce works too"
+  - item: "Neutral cooking oil"
+    amount: "as needed"
 steps:
-  - "ボウルに卵を割りほぐし、だし汁・砂糖・醤油を加えて白身を切るようによく混ぜます。"
-  - "フライパンを中火で熱し、油を薄く引いて卵液の1/3量を流し入れます。"
-  - "半熟状になったら奥から手前へ巻き、空いたスペースに油を引いて残りの卵液を流し入れます。"
-  - "同じ手順を繰り返して巻き上げ、粗熱が取れたら食べやすい幅に切り分けます。"
+  - "Beat the eggs in a bowl, then stir in the dashi stock, sugar, and soy sauce until well combined."
+  - "Heat a frying pan over medium heat, wipe lightly with oil, and pour in one-third of the egg mixture."
+  - "When half-set, roll the egg from the far edge toward you. Wipe the empty pan space with oil and pour in another third of the mixture, lifting the rolled egg slightly so the liquid flows underneath."
+  - "Repeat with the remaining egg mixture to form a thick roll. Let cool slightly before slicing into bite-sized pieces."
 substitutes:
-  - "四角い卵焼き器がなくても、小さめの丸いフライパン（直径20cm前後）で問題なく作れます。"
-  - "甘めの卵焼きが好みの場合は、砂糖を大さじ1に増やして調整してください。"
+  - "You don't need a rectangular tamagoyaki pan—a small 20 cm (8-inch) round non-stick skillet works great."
+  - "Prefer a sweeter omelette? Increase the sugar to 1 tbsp."
 ---
 
-焼きたてはもちろん、冷めてもふんわり美味しい日本の定番副菜です。
+Enjoy it warm right out of the pan or chilled as a classic bento side dish.
