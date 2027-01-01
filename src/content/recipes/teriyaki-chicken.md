@@ -2,6 +2,7 @@
 title: "Chicken Teriyaki"
 titleJa: "基本の照り焼きチキン"
 image: "/images/teriyaki-chicken.jpg"
+tags: ["popular"]
 description: "Juicy pan-seared chicken thighs glazed in a sweet and savory soy-mirin sauce. Ready in 15 minutes."
 date: 2026-12-28
 servings: 2
