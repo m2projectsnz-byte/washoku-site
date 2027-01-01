@@ -8,29 +8,27 @@ servings: 2
 prepMinutes: 5
 cookMinutes: 8
 category: "Side"
-allergens: ["egg", "soy", "fish (dashi)"]
+allergens: ["卵", "大豆", "魚介（だし）"]
 ingredients:
-  - item: "large eggs"
-    amount: "3"
-  - item: "dashi stock"
-    amount: "3 tbsp"
-  - item: "sugar"
-    amount: "2 tsp"
-  - item: "soy sauce"
-    amount: "1/2 tsp"
-  - item: "neutral cooking oil"
-    amount: "1 tsp"
+  - item: "卵"
+    amount: "3 個"
+  - item: "だし汁"
+    amount: "大さじ 3"
+    note: "水＋顆粒だし少々でも可"
+  - item: "砂糖"
+    amount: "小さじ 2"
+  - item: "薄口醤油（または通常の醤油）"
+    amount: "小さじ 1"
+  - item: "サラダ油"
+    amount: "適量"
 steps:
-  - "Whisk eggs, dashi, sugar, and soy sauce gently until combined without creating too much foam."
-  - "Heat a lightly oiled frying pan over medium heat and pour in a thin layer of egg mixture."
-  - "When the bottom sets but the top is still slightly runny, roll the egg from one side to the other."
-  - "Oil the empty pan space, pour in more egg (lifting the roll slightly so egg flows underneath), and roll again."
-  - "Repeat until all egg is used, then slice into bite-sized pieces."
+  - "ボウルに卵を割りほぐし、だし汁・砂糖・醤油を加えて白身を切るようによく混ぜます。"
+  - "フライパンを中火で熱し、油を薄く引いて卵液の1/3量を流し入れます。"
+  - "半熟状になったら奥から手前へ巻き、空いたスペースに油を引いて残りの卵液を流し入れます。"
+  - "同じ手順を繰り返して巻き上げ、粗熱が取れたら食べやすい幅に切り分けます。"
 substitutes:
-  - "You do not need a rectangular tamagoyaki pan; a small 20 cm round non-stick skillet works well."
-  - "Replace dashi with water plus a pinch of salt for an even simpler version."
+  - "四角い卵焼き器がなくても、小さめの丸いフライパン（直径20cm前後）で問題なく作れます。"
+  - "甘めの卵焼きが好みの場合は、砂糖を大さじ1に増やして調整してください。"
 ---
 
-Slice into 4 to 6 pieces and serve warm or at room temperature alongside rice and miso soup.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+焼きたてはもちろん、冷めてもふんわり美味しい日本の定番副菜です。
