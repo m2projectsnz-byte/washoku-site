@@ -2,6 +2,7 @@
 title: "Salmon Onigiri (Japanese Rice Balls)"
 titleJa: "基本の鮭おにぎり"
 image: "/images/onigiri.jpg"
+tags: ["beginner"]
 description: "Warm short-grain rice filled with savory flaked salmon and wrapped in crisp nori seaweed."
 date: 2026-12-28
 servings: 2
