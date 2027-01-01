@@ -49,51 +49,52 @@ const currentPath = Astro.url.pathname;
         flex-direction: column;
       }
 
-      /* ヘッダー（幅をLPと統一し、すっきり整理） */
+      /* ヘッダー（バナー画像 ＋ ナビゲーション） */
       .site-header {
         width: 100%;
         background: rgba(255, 255, 255, 0.85);
         backdrop-filter: blur(6px);
         border-bottom: 1px solid var(--line);
-        position: sticky;
-        top: 0;
-        z-index: 20;
       }
-      .header-inner {
+      .banner-wrap {
         max-width: 1020px;
         margin: 0 auto;
-        padding: 0.85rem 1.25rem;
+        padding: 0.75rem 1.25rem 0;
+      }
+      .banner-link {
+        display: block;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+      .banner-img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .nav-bar {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 0.6rem 1.25rem;
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
-        gap: 1rem;
+        gap: 1.5rem;
       }
-      a.brand {
-        font-size: 1.2rem;
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        color: var(--accent);
-        text-decoration: none;
-      }
-      .site-nav {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-      }
-      .site-nav a {
+      .nav-bar a {
         color: var(--ink);
         text-decoration: none;
         font-size: 0.92rem;
         font-weight: 600;
-        padding: 0.25rem 0.5rem;
-        border-radius: 6px;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
         transition: color 0.15s ease, background 0.15s ease;
       }
-      .site-nav a:hover {
+      .nav-bar a:hover {
         color: var(--accent);
         background: #f5f0e6;
       }
-      .site-nav a.active {
+      .nav-bar a.active {
         color: var(--accent);
         background: #fdf3f2;
       }
@@ -107,7 +108,7 @@ const currentPath = Astro.url.pathname;
         flex-grow: 1;
       }
 
-      /* 共通パーツ（個別レシピページ等でも使用） */
+      /* 共通パーツ */
       a { color: var(--accent); }
       h1, h2 { line-height: 1.3; }
       .meta { color: var(--muted); font-size: 0.9rem; }
@@ -117,7 +118,6 @@ const currentPath = Astro.url.pathname;
       ol.steps li { margin-bottom: 0.6rem; }
       .tag { display: inline-block; font-size: 0.75rem; background: #f3ebdd; border-radius: 4px; padding: 0 0.4rem; margin-right: 0.3rem; }
 
-      /* フッター（中央揃え） */
       /* フッター（線を外して背景の和柄に馴染ませる） */
       footer {
         width: 100%;
@@ -136,13 +136,15 @@ const currentPath = Astro.url.pathname;
 
   <body>
     <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">WASHOKU AT HOME</a>
-        <nav class="site-nav" aria-label="メインメニュー">
-          <a href="/" class={currentPath === '/' ? 'active' : ''}>ホーム</a>
-          <a href="/recipes/" class={currentPath.startsWith('/recipes') ? 'active' : ''}>レシピ一覧</a>
-        </nav>
+      <div class="banner-wrap">
+        <a href="/" class="banner-link" aria-label="WASHOKU AT HOME トップページへ">
+          <img src="/images/header-banner.png" alt="Washoku at Home — Modern & Simple Japanese Food Recipes" class="banner-img" />
+        </a>
       </div>
+      <nav class="nav-bar" aria-label="メインメニュー">
+        <a href="/" class={currentPath === '/' ? 'active' : ''}>ホーム</a>
+        <a href="/recipes/" class={currentPath.startsWith('/recipes') ? 'active' : ''}>レシピ一覧</a>
+      </nav>
     </header>
 
     <main>
@@ -154,7 +156,7 @@ const currentPath = Astro.url.pathname;
     </footer>
 
     <!-- Cloudflare Web Analytics -->
-    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ae1a77a048ee4e32bd4d21f1d7722cec"}'></script>
+    <script is:inline type="module" src="https://cloudflareinsights.com" data-cf-beacon='{"token": "ae1a77a048ee4e32bd4d21f1d7722cec"}'></script>
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
