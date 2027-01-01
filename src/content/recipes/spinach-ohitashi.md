@@ -1,34 +1,34 @@
 ---
-title: "Spinach Ohitashi (Boiled Spinach with Dashi)"
-titleJa: "基本のほうれん草のおひたし"
-image: "/images/ohitashi.jpg"
-description: "だしの風味が優しく香る、あと一品欲しいときに重宝するヘルシーな和食の定番副菜。"
+title: "Spinach Ohitashi (Blanched Spinach in Dashi)"
+titleJa: "ほうれん草のおひたし"
+image: "/images/spinach-ohitashi.jpg"
+description: "Tender blanched spinach steeped in savory dashi soy sauce and topped with bonito flakes. A clean, healthy side dish."
 date: 2026-12-28
 servings: 2
 prepMinutes: 5
-cookMinutes: 5
+cookMinutes: 3
 category: "Side"
-allergens: ["小麦", "大豆", "魚介（だし）"]
+allergens: ["wheat", "soy", "fish"]
 ingredients:
-  - item: "ほうれん草"
-    amount: "1 束（約200g）"
-  - item: "かつお節"
-    amount: "適量"
-  - item: "だし汁"
-    amount: "大さじ 3"
-  - item: "醤油"
-    amount: "大さじ 1"
-  - item: "みりん"
-    amount: "小さじ 1"
-    note: "耐熱容器に入れレンジで20秒加熱してアルコールを飛ばす"
+  - item: "Fresh spinach"
+    amount: "1 bunch (about 200 g)"
+  - item: "Katsuobushi bonito flakes (かつお節)"
+    amount: "a generous pinch"
+  - item: "Dashi stock (だし汁)"
+    amount: "3 tbsp"
+  - item: "Soy sauce (醤油)"
+    amount: "1 tbsp"
+  - item: "Mirin (みりん)"
+    amount: "1 tsp"
+    note: "microwave for 20 seconds to cook off alcohol"
 steps:
-  - "鍋にたっぷりのお湯を沸かして塩少々（分量外）を入れ、ほうれん草を根元から入れて約1分茹でます。"
-  - "すぐに冷水に取って色止めをし、水気をしっかり絞ってから3〜4cmの長さに切ります。"
-  - "ボウルにだし汁・醤油・アルコールを飛ばしたみりんを混ぜ合わせ、ほうれん草を加えてよく和えます。"
-  - "器に盛り付け、かつお節をたっぷりのせて完成です。"
+  - "Bring a pot of water to a boil with a pinch of salt. Submerge the spinach stems first, then blanch the whole bunch for 45–60 seconds."
+  - "Immediately transfer the spinach to a bowl of ice water to stop cooking and keep the bright green color."
+  - "Squeeze the spinach firmly with your hands to remove excess water, then cut into 3–4 cm (1.5-inch) lengths."
+  - "Whisk together the dashi stock, soy sauce, and cooled mirin in a bowl. Toss in the spinach to coat, plate, and top with bonito flakes."
 substitutes:
-  - "ほうれん草の代わりに小松菜や青梗菜、春菊でも同じ作り方で美味しく作れます。"
-  - "かつお節の代わりに白いりごまを振っても香ばしく仕上がります。"
+  - "Bok choy, komatsuna (小松菜), or green beans work wonderfully with this exact same dressing."
+  - "For a vegan version, use kombu dashi (昆布だし) and garnish with toasted sesame seeds instead of bonito flakes."
 ---
 
-茹でた後に水気をしっかり絞ることで、だし汁が薄まらず上品な味わいに仕上がります。
+Squeezing out the water thoroughly ensures the delicate dashi dressing isn't diluted.
