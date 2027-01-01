@@ -3,7 +3,7 @@ title: "Spinach Ohitashi (Chilled Greens in Dashi)"
 titleJa: "ほうれん草のおひたし"
 tags: ["beginner"]
 image: "/images/spinach-ohitashi.jpg"
-description: "Blanched spinach steeped in a light savory dashi-soy dressing—a quick, healthy Japanese side dish."
+description: "サッと茹でたほうれん草にだし醤油を絡めるだけ。あと一品欲しいときのヘルシー副菜"
 date: 2026-12-24
 servings: 2
 prepMinutes: 5
