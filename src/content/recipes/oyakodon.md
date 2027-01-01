@@ -1,42 +1,42 @@
 ---
 title: "Oyakodon (Chicken and Egg Rice Bowl)"
-titleJa: "とろとろ親子丼"
-tags: ["popular"]
+titleJa: "とろとろ半熟の親子丼"
 image: "/images/oyakodon.jpg"
-description: "鶏肉と玉ねぎを甘辛いだしで煮て、ふわとろ卵でとじた15分で作れる満足どんぶり。"
-date: 2026-12-26
+description: "やわらかい鶏肉と甘辛い割り下、とろとろの卵がご飯に絡む15分で作れる定番どんぶり。"
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 10
-category: "Rice"
-allergens: ["egg", "soy", "wheat", "fish (dashi)"]
+category: "Main"
+allergens: ["鶏肉", "卵", "小麦", "大豆", "魚介（だし）"]
 ingredients:
-  - item: "boneless chicken thigh, bite-sized pieces"
-    amount: "200 g"
-  - item: "onion, thinly sliced"
-    amount: "1/2 medium"
-  - item: "dashi stock"
-    amount: "120 ml"
-  - item: "soy sauce"
-    amount: "2 tbsp"
-  - item: "mirin"
-    amount: "2 tbsp"
-  - item: "sugar"
-    amount: "1 tsp"
-  - item: "large eggs, lightly beaten"
-    amount: "3"
-  - item: "cooked Japanese short-grain rice"
-    amount: "2 bowls"
+  - item: "鶏もも肉"
+    amount: "150 g"
+  - item: "玉ねぎ"
+    amount: "1/2 個"
+  - item: "卵"
+    amount: "3 個"
+  - item: "温かいご飯"
+    amount: "丼 2杯分"
+  - item: "三つ葉"
+    amount: "適量"
+    note: "小ねぎや刻み海苔でも可"
+  - item: "だし汁"
+    amount: "100 ml"
+  - item: "醤油"
+    amount: "大さじ 2"
+  - item: "みりん"
+    amount: "大さじ 2"
+  - item: "砂糖"
+    amount: "小さじ 2"
 steps:
-  - "Add dashi, soy sauce, mirin, sugar, and sliced onion to a small skillet and bring to a simmer over medium heat."
-  - "Add the chicken pieces and simmer for 4-5 minutes until cooked through."
-  - "Pour two-thirds of the beaten eggs evenly over the chicken and cook covered for 1 minute."
-  - "Drizzle the remaining egg on top, cover for 15-20 seconds until softly set, and slide over bowls of warm rice."
+  - "鶏もも肉は一口大に、玉ねぎは薄切りにします。卵は白身が少し残る程度に軽く溶きほぐします。"
+  - "小さめのフライパンにだし汁・醤油・みりん・砂糖と玉ねぎを入れて中火にかけ、沸騰したら鶏肉を加えます。"
+  - "鶏肉に火が通ったら溶き卵の2/3量を回し入れ、蓋をして弱火で1分ほど加熱します。"
+  - "残りの卵と三つ葉を散らし、お好みの半熟状態になったら火を止め、丼に盛ったご飯の上に滑らせてのせます。"
 substitutes:
-  - "Use chicken tenderloins or breast for a leaner bowl."
-  - "No Japanese rice? Medium-grain calrose rice gives a very similar sticky texture."
+  - "卵を2回に分けて入れることで、しっかり火が通った部分ととろとろの半熟部分の2つの食感を楽しめます。"
+  - "めんつゆ（3倍濃縮）を使う場合は、めんつゆ大さじ2.5＋水80mlで簡単に割り下が作れます。"
 ---
 
-Do not over-beat the eggs—leaving streaks of white and yolk gives Oyakodon its signature silky texture.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+フライパンひとつで手早く作れるため、忙しい日のランチや夕食にもぴったりの一品です。
