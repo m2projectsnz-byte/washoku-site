@@ -1,37 +1,37 @@
 ---
-title: "Classic Miso Soup with Tofu and Wakame"
+title: "Tofu and Wakame Miso Soup"
 titleJa: "豆腐とわかめの味噌汁"
-tags: ["beginner"]
 image: "/images/miso-soup.jpg"
-description: "だし・豆腐・わかめで作る、毎日飲んでも飽きない基本のお味噌汁。15分で完成。"
-date: 2026-12-22
+description: "Classic everyday Japanese miso soup with silky tofu, tender wakame seaweed, and aromatic dashi broth."
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 10
 category: "Soup"
-allergens: ["大豆", "魚介（だし）"]
+allergens: ["soy", "fish"]
 ingredients:
-  - item: "だし汁"
+  - item: "Dashi stock (だし汁)"
     amount: "400 ml"
-    note: "顆粒だしを湯に溶かしたものでも可"
-  - item: "絹ごし豆腐または木綿豆腐（さいの目切り）"
-    amount: "100 g"
-  - item: "乾燥わかめ"
-    amount: "小さじ 1"
-  - item: "味噌"
-    amount: "大さじ 2"
-    note: "約30g"
-  - item: "小ねぎ（小口切り）"
-    amount: "1 本分"
+    note: "or 400 ml water + 1 tsp dashi powder (顆粒だし)"
+  - item: "Silken or soft tofu (絹ごし豆腐)"
+    amount: "150 g (about 1/2 block)"
+  - item: "Dried wakame seaweed (乾燥わかめ)"
+    amount: "1 tbsp"
+  - item: "Miso paste (味噌)"
+    amount: "1.5–2 tbsp"
+    note: "adjust to taste"
+  - item: "Green onion, thinly sliced"
+    amount: "1 stalk"
+    note: "for garnish"
 steps:
-  - "乾燥わかめは水で5分ほど戻し、水気を切っておきます。"
-  - "小鍋にだし汁を入れて中火にかけ、沸騰直前まで温めます。"
-  - "豆腐とわかめを加え、1〜2分ほど温めます。"
-  - "弱火にしてお玉に味噌を入れ、箸やスプーンで少しずつ溶き入れます（風味が飛ぶため沸騰させないのがコツです）。"
-  - "お椀に注ぎ、小ねぎを散らしてすぐにいただきます。"
+  - "Cut the tofu into 1.5 cm (1/2-inch) cubes. If using dried wakame, soak it in cold water for 3 minutes until rehydrated, then drain."
+  - "Pour the dashi stock into a saucepan and bring to a gentle simmer over medium heat."
+  - "Add the cubed tofu and rehydrated wakame, simmering for 1–2 minutes until warmed through."
+  - "Turn off the heat. Place the miso paste in a ladle or small strainer, lower it into the hot broth, and stir with chopsticks until completely dissolved."
+  - "Ladle into bowls and top with sliced green onions. Avoid boiling after adding the miso to preserve its aroma."
 substitutes:
-  - "かつおだしがない場合やベジタリアン仕様にしたい場合は、昆布だしや野菜ブイヨンで代用できます。"
-  - "白味噌は甘くやさしい味、赤味噌はコクと塩味が強めなので好みに合わせて量を調整してください。"
+  - "Any miso works—white miso (白味噌) gives a milder, sweeter broth, while red miso (赤味噌) creates a deeper, bolder flavor."
+  - "For a vegan miso soup, use kombu or shiitake dashi (昆布だし・椎茸だし) instead of bonito-based dashi."
 ---
 
-日本の食卓に欠かせない基本の汁物です。薄切りにしたきのこ、じゃがいも、ほうれん草などを加えても美味しく作れます。
+Once you master this basic dashi-and-miso ratio, you can customize it endlessly with mushrooms, spinach, or potatoes.
