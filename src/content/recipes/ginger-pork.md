@@ -3,7 +3,7 @@ title: "Japanese Ginger Pork (Shogayaki)"
 titleJa: "豚の生姜焼き"
 tags: ["popular"]
 image: "/images/ginger-pork.jpg"
-description: "Thinly sliced pork quickly pan-fried in a fragrant fresh ginger and soy sauce glaze."
+description: "すりおろし生姜と醤油の香ばしいタレが絡む、白いご飯と相性抜群の定番豚の生姜焼き。"
 date: 2026-12-27
 servings: 2
 prepMinutes: 5
