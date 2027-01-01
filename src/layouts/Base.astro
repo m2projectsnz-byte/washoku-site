@@ -47,6 +47,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       ul.ingredients { padding-left: 1.2rem; }
       ol.steps li { margin-bottom: 0.6rem; }
       .tag { display: inline-block; font-size: 0.75rem; background: #f3ebdd; border-radius: 4px; padding: 0 0.4rem; margin-right: 0.3rem; }
+/* ページ全体の背景（和紙のような生成り色 ＋ 極薄の七宝柄） */
+:global(body) {
+  background-color: #faf8f3;
+  background-image:
+    radial-gradient(circle at 100% 150%, #faf8f3 24%, #efeae0 25%, #efeae0 28%, #faf8f3 29%, #faf8f3 36%, #efeae0 36%, #efeae0 40%, transparent 40%, transparent),
+    radial-gradient(circle at 0    150%, #faf8f3 24%, #efeae0 25%, #efeae0 28%, #faf8f3 29%, #faf8f3 36%, #efeae0 36%, #efeae0 40%, transparent 40%, transparent),
+    radial-gradient(circle at 50%  100%, #efeae0 10%, #faf8f3 11%, #faf8f3 23%, #efeae0 24%, #efeae0 30%, #faf8f3 31%, #faf8f3 43%, #efeae0 44%, #efeae0 50%, #faf8f3 51%, #faf8f3 63%, #efeae0 64%, #efeae0 71%, transparent 71%, transparent),
+    radial-gradient(circle at 100% 50%, #efeae0 5%, #faf8f3 6%, #faf8f3 15%, #efeae0 16%, #efeae0 20%, #faf8f3 21%, #faf8f3 30%, #efeae0 31%, #efeae0 35%, #faf8f3 36%, #faf8f3 45%, #efeae0 46%, #efeae0 49%, transparent 50%, transparent),
+    radial-gradient(circle at 0    50%, #efeae0 5%, #faf8f3 6%, #faf8f3 15%, #efeae0 16%, #efeae0 20%, #faf8f3 21%, #faf8f3 30%, #efeae0 31%, #efeae0 35%, #faf8f3 36%, #faf8f3 45%, #efeae0 46%, #efeae0 49%, transparent 50%, transparent);
+  background-size: 60px 30px;
+}  
     </style>
   </head>
 <meta name="google-site-verification" content="DQhqf2vS9Zzk7oZHEneMmkk5Rriddq5LbUw_PBPs83s" />
