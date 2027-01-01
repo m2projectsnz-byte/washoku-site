@@ -1,7 +1,7 @@
 ---
 title: "Japanese Curry Rice"
 titleJa: "定番の日本風カレーライス"
-image: "/images/curry-rice.jpg"
+image: "/images/katsu-curry.jpg"
 tags: ["popular"]
 description: "Rich, mild, and comforting Japanese-style curry made effortlessly with store-bought curry roux blocks."
 date: 2026-12-28
