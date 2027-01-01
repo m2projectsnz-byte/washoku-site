@@ -2,7 +2,7 @@
 title: "Pan-Seared Teriyaki Chicken"
 titleJa: "基本の照り焼きチキン"
 image: "/images/teriyaki-chicken.jpg"
-description: "Juicy pan-seared chicken glazed in a sweet and savory soy sauce reduction. Ready in 15 minutes."
+description: "フライパンひとつで15分。醤油・みりん・砂糖の黄金比で作る、甘辛い定番照り焼きチキン。"
 date: 2026-12-30
 servings: 2
 prepMinutes: 5
