@@ -1,37 +1,44 @@
 ---
-title: "Japanese Ginger Pork (Shogayaki)"
+title: "Pork Shogayaki (Japanese Ginger Pork)"
 titleJa: "豚の生姜焼き"
-tags: ["popular"]
 image: "/images/ginger-pork.jpg"
-description: "すりおろし生姜と醤油の香ばしいタレが絡む、白いご飯と相性抜群の定番豚の生姜焼き。"
-date: 2026-12-27
+description: "Thinly sliced pork pan-fried in a fragrant grated ginger and soy sauce glaze. Ready in 15 minutes and made for steamed rice."
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 10
 category: "Main"
-allergens: ["大豆", "小麦"]
+allergens: ["pork", "wheat", "soy"]
 ingredients:
-  - item: "豚ロース薄切り肉（または肩ロース）"
+  - item: "Thinly sliced pork loin or shoulder"
     amount: "250 g"
-  - item: "おろし生姜"
-    amount: "15 g"
-    note: "大さじ1程度"
-  - item: "醤油"
-    amount: "大さじ 2"
-  - item: "みりん"
-    amount: "大さじ 2"
-  - item: "料理酒"
-    amount: "大さじ 1"
-  - item: "サラダ油"
-    amount: "大さじ 1"
+  - item: "All-purpose flour or potato starch (片栗粉)"
+    amount: "1 tbsp"
+    note: "for dusting"
+  - item: "Neutral cooking oil"
+    amount: "1 tbsp"
+  - item: "Fresh ginger, grated"
+    amount: "1 tbsp (about 15 g)"
+  - item: "Soy sauce (醤油)"
+    amount: "2 tbsp"
+  - item: "Mirin (みりん)"
+    amount: "2 tbsp"
+  - item: "Sake (料理酒)"
+    amount: "1 tbsp"
+  - item: "Sugar"
+    amount: "1 tsp"
+  - item: "Shredded green cabbage"
+    amount: "2 cups"
+    note: "optional, for serving"
 steps:
-  - "小さな器におろし生姜・醤油・みりん・料理酒を入れてよく混ぜ合わせます。"
-  - "フライパンに油を熱し、中火〜強火で豚肉を広げて並べます。"
-  - "両面に軽く焼き色がつくまで、片面1〜2分ずつ焼きます。"
-  - "合わせておいた生姜ダレを回し入れ、30〜60秒ほど手早く絡めて照りが出たら完成です。"
+  - "Mix the grated ginger, soy sauce, mirin, sake, and sugar in a small bowl."
+  - "Lightly dust both sides of the pork slices with flour or potato starch—this helps the sauce cling to the meat and keeps it tender."
+  - "Heat the oil in a frying pan over medium-high heat. Lay the pork slices flat and sear for 1.5–2 minutes per side until lightly browned."
+  - "Lower the heat to medium, pour in the ginger sauce mixture, and toss quickly for 30–60 seconds until the sauce thickens and coats the meat."
+  - "Serve immediately alongside thinly shredded cabbage and steamed rice."
 substitutes:
-  - "薄切り肉が手に入りにくい場合は、ブロック肉を冷凍庫で30分ほど半冷凍にすると薄くスライスしやすくなります。"
-  - "料理酒がない場合は、水または辛口の白ワインで代用できます。"
+  - "Thinly sliced onion (1/2 medium) sautéed alongside the pork adds natural sweetness and volume."
+  - "If you only have thicker pork chops, pound them thin or slice them into strips before cooking."
 ---
 
-生姜焼きは日本の家庭で最も親しまれている定番おかずのひとつで、炊きたての白いご飯とよく合います。
+The crisp shredded cabbage on the side soaks up the savory ginger-soy sauce, making every bite irresistible.
