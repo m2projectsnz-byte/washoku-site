@@ -144,6 +144,7 @@ const currentPath = Astro.url.pathname;
       <nav class="nav-bar" aria-label="メインメニュー">
         <a href="/" class={currentPath === '/' ? 'active' : ''}>Home</a>
         <a href="/recipes/" class={currentPath.startsWith('/recipes') ? 'active' : ''}>All Recipes</a>
+        <a href="/request/">Request</a>
       </nav>
     </header>
 
