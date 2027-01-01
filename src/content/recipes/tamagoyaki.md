@@ -3,7 +3,7 @@ title: "Japanese Rolled Omelette (Tamagoyaki)"
 titleJa: "基本のだし巻き卵"
 image: "/images/tamagoyaki.jpg"
 description: "A lightly sweet and savory rolled omelette made in a standard frying pan for breakfast or bento."
-date: 2026-12-26
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 8
