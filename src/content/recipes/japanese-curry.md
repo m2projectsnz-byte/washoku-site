@@ -1,41 +1,42 @@
 ---
 title: "Japanese Curry Rice"
-titleJa: "定番のポークカレーライス"
+titleJa: "定番の日本風カレーライス"
 image: "/images/curry-rice.jpg"
-description: "野菜とお肉の旨味が溶け込んだ、市販のカレールーで手軽に作れる日本の国民食。"
+description: "Rich, mild, and comforting Japanese-style curry made effortlessly with store-bought curry roux blocks."
 date: 2026-12-28
 servings: 4
 prepMinutes: 15
 cookMinutes: 25
 category: "Main"
-allergens: ["豚肉", "小麦", "乳成分", "大豆"]
+allergens: ["pork", "wheat", "milk", "soy"]
 ingredients:
-  - item: "豚こま切れ肉（またはカレー用ブロック肉）"
+  - item: "Pork shoulder or stewing meat"
     amount: "200 g"
-  - item: "玉ねぎ"
-    amount: "1.5 個"
-  - item: "じゃがいも"
-    amount: "2 個"
-  - item: "にんじん"
-    amount: "1 本"
-  - item: "市販のカレールー"
-    amount: "1/2 箱（約100g）"
-  - item: "サラダ油"
-    amount: "大さじ 1"
-  - item: "水"
+    note: "beef or chicken also works"
+  - item: "Onions"
+    amount: "1.5 medium"
+  - item: "Potatoes"
+    amount: "2 medium"
+  - item: "Carrot"
+    amount: "1 medium"
+  - item: "Japanese curry roux blocks (カレールウ)"
+    amount: "1/2 box (about 100 g)"
+  - item: "Neutral cooking oil"
+    amount: "1 tbsp"
+  - item: "Water"
     amount: "650 ml"
-    note: "使用するルーの箱の記載に合わせて調整"
-  - item: "温かいご飯"
-    amount: "4 皿分"
+    note: "adjust according to your roux package"
+  - item: "Warm cooked Japanese short-grain rice"
+    amount: "4 servings"
 steps:
-  - "野菜と肉は食べやすい一口大に切ります（玉ねぎは薄切りにすると早く火が通りとろみが出ます）。"
-  - "厚手の鍋にサラダ油を中火で熱し、玉ねぎがしんなりして少し色づくまで炒めます。"
-  - "肉を加えて色が変わるまで炒め、にんじんとじゃがいもを加えてさらに2分ほど炒め合わせます。"
-  - "水を加えて強火にし、沸騰したらアクを取りながら弱火〜中火で約15分、野菜が柔らかくなるまで煮込みます。"
-  - "一旦火を止めてカレールーを割り入れてよく溶かし、再び弱火でとろみがつくまで5〜10分ほど煮込んで完成です。"
+  - "Cut the meat, potatoes, and carrot into bite-sized pieces. Thinly slice the onions so they cook down into the sauce."
+  - "Heat the oil in a heavy-bottomed pot over medium heat and sauté the onions until soft and lightly golden."
+  - "Add the meat and cook until browned, then toss in the carrot and potatoes for 2 minutes."
+  - "Pour in the water and bring to a boil. Skim off any foam, reduce to low-medium heat, and simmer for 15 minutes until the vegetables are tender."
+  - "Turn off the heat completely, break the curry roux blocks into the pot, and stir until fully dissolved. Simmer gently on low for 5–10 minutes until thickened, then serve with rice."
 substitutes:
-  - "お肉は牛肉や鶏もも肉に代えても美味しく作れます。"
-  - "仕上げにソースやケチャップを小さじ1ほど加えると、コクと深みが増します。"
+  - "Stir in 1 tsp of Worcestershire sauce or ketchup at the end for extra depth of flavor."
+  - "Leftover curry thickens overnight—thin it with a splash of water or dashi when reheating."
 ---
 
-翌日はさらに味が馴染んで美味しくなるため、多めに作ってアレンジを楽しむのもおすすめです。
+Serve alongside fukujinzuke (福神漬け, sweet pickled radish) for an authentic Japanese curry house experience.
