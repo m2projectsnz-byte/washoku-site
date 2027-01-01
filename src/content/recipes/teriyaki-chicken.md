@@ -8,31 +8,27 @@ servings: 2
 prepMinutes: 5
 cookMinutes: 10
 category: "Main"
-allergens: ["soy", "wheat"]
+allergens: ["大豆", "小麦"]
 ingredients:
-  - item: "boneless skin-on chicken thighs"
+  - item: "鶏もも肉（皮付き・一口大に切る）"
     amount: "300 g"
-  - item: "neutral cooking oil"
-    amount: "1 tsp"
-  - item: "soy sauce"
-    amount: "2 tbsp"
-  - item: "mirin"
-    amount: "2 tbsp"
-  - item: "sake"
-    amount: "1 tbsp"
-  - item: "sugar"
-    amount: "1 tbsp"
+    note: "鶏むね肉でも代用可能"
+  - item: "醤油"
+    amount: "大さじ 2"
+  - item: "みりん"
+    amount: "大さじ 2"
+  - item: "砂糖"
+    amount: "大さじ 1"
+  - item: "サラダ油"
+    amount: "小さじ 1"
 steps:
-  - "Pierce the chicken skin a few times with a fork and cut into even pieces if thick."
-  - "Heat oil in a skillet over medium heat and place chicken skin-side down. Cook for 5-6 minutes until golden and crisp."
-  - "Flip the chicken, cover with a lid, and cook for 3-4 minutes until cooked through."
-  - "Wipe excess oil from the pan with a paper towel, then pour in the soy sauce, mirin, sake, and sugar."
-  - "Simmer for 1-2 minutes, spooning the glaze over the chicken until thick and glossy."
+  - "鶏もも肉は余分な脂を取り除き、食べやすい一口大に切ります。"
+  - "フライパンに油を熱し、鶏肉の皮目を下にして中火で4〜5分焼きます。"
+  - "裏返してさらに3分焼き、キッチンペーパーでフライパンの余分な脂を拭き取ります。"
+  - "混ぜ合わせた醤油・みりん・砂糖を加え、中火で煮絡めて照りが出たら完成です。"
 substitutes:
-  - "No mirin or sake? Mix 2 tbsp dry white wine or water with 1.5 tbsp sugar instead."
-  - "Boneless chicken breast works too; reduce cooking time slightly so it stays tender."
+  - "みりんが手に入らない場合は、料理酒（または辛口の白ワイン）大さじ2＋砂糖小さじ1で代用できます。"
+  - "グルテンフリーにする場合は、通常の醤油をたまり醤油（Tamari）に置き換えてください。"
 ---
 
-Serve sliced over steamed rice with shredded cabbage on the side to soak up the extra teriyaki glaze.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+炊きたての白いご飯にはもちろん、丼ぶりやサンドイッチの具材としても使いやすい定番レシピです。
