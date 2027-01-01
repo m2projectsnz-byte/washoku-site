@@ -2,22 +2,32 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// 1. フォルダ内の全レシピを取得（公開日新しい順）
+// 1. 全レシピを公開日新しい順に取得
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 2. 9枠分並べられるように調整
-const pool = [...allRecipes];
-while (pool.length > 0 && pool.length < 9) {
-  pool.push(...allRecipes);
-}
-const nineItems = pool.slice(0, 9);
+// 2. 上段：最新レシピ（日付が新しい順に3つ）
+const latestItems = allRecipes.slice(0, 3);
+
+// 3. 中段：人気レシピ（tags に "popular" が含まれるものを優先し、不足分は他から補完）
+const popularTagged = allRecipes.filter((r) => r.data.tags?.includes('popular'));
+const popularItems = [
+  ...popularTagged,
+  ...allRecipes.filter((r) => !popularTagged.some((p) => p.id === r.id)),
+].slice(0, 3);
+
+// 4. 下段：初心者向けレシピ（tags に "beginner" が含まれるものを優先し、不足分は他から補完）
+const beginnerTagged = allRecipes.filter((r) => r.data.tags?.includes('beginner'));
+const beginnerItems = [
+  ...beginnerTagged,
+  ...allRecipes.filter((r) => !beginnerTagged.some((b) => b.id === r.id)),
+].slice(0, 3);
 
 const rows = [
-  { id: 'latest', title: '最新レシピ', subtitle: '新しく追加された家庭料理（3選）', items: nineItems.slice(0, 3) },
-  { id: 'popular', title: '人気レシピ', subtitle: '海外でも特に作られている一皿（3選）', items: nineItems.slice(3, 6) },
-  { id: 'beginner', title: '初心者向けレシピ', subtitle: '身近な食材・短時間で作れる入門編（3選）', items: nineItems.slice(6, 9) },
+  { id: 'latest', title: '最新レシピ', subtitle: '新しく追加された家庭料理（3選）', items: latestItems },
+  { id: 'popular', title: '人気レシピ', subtitle: '海外でも特に作られている一皿（3選）', items: popularItems },
+  { id: 'beginner', title: '初心者向けレシピ', subtitle: '身近な食材・短時間で作れる入門編（3選）', items: beginnerItems },
 ];
 ---
 
