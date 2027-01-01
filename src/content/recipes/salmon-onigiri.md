@@ -3,7 +3,7 @@ title: "Salted Salmon Rice Balls (Onigiri)"
 titleJa: "基本の鮭おにぎり"
 image: "/images/onigiri.jpg"
 description: "Hand-shaped Japanese rice balls filled with flaked salted salmon and wrapped in crisp nori seaweed."
-date: 2026-12-25
+date: 2026-12-23
 servings: 2
 prepMinutes: 10
 cookMinutes: 5
