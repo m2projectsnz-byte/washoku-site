@@ -1,23 +1,23 @@
-Simple & Authentic Japanese Home Cooking---
+---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// 1. 公開済みレシピを新しい順に取得
+// 1. Get published recipes sorted by newest first
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 英語カテゴリの日本語変換マップ
-const categoryJaMap: Record<string, string> = {
-  Main: '主菜・おかず',
-  Side: '副菜',
-  Rice: 'ご飯・丼もの',
-  Soup: '汁物',
-  Noodle: '麺類',
-  Dessert: '甘味・おやつ',
+// Category display labels in English
+const categoryEnMap: Record<string, string> = {
+  Main: 'Main Dish',
+  Side: 'Side Dish',
+  Rice: 'Rice & Bowls',
+  Soup: 'Soup',
+  Noodle: 'Noodles',
+  Dessert: 'Sweets & Desserts',
 };
 
-// 不足時の自動補完ヘルパー
+// Helper to ensure each row always has 3 items
 const fillToThree = (list: typeof allRecipes) => {
   const result = [...list];
   for (const item of allRecipes) {
@@ -27,23 +27,23 @@ const fillToThree = (list: typeof allRecipes) => {
   return result.slice(0, 3);
 };
 
-// 上段・中段・下段の振り分け（tags対応＋自動補完）
+// Categorize rows (supports tags + auto-fill)
 const latestItems = allRecipes.slice(0, 3);
 const popularItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('popular')));
 const beginnerItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('beginner')));
 
 const rows = [
-  { id: 'latest', title: '最新レシピ', subtitle: '新しく追加された家庭料理（3選）', items: latestItems },
-  { id: 'popular', title: '人気レシピ', subtitle: '海外でも特に作られている一皿（3選）', items: popularItems },
-  { id: 'beginner', title: '初心者向けレシピ', subtitle: '身近な食材・短時間で作れる入門編（3選）', items: beginnerItems },
+  { id: 'latest', title: 'Latest Recipes', subtitle: 'Newly added home-style dishes', items: latestItems },
+  { id: 'popular', title: 'Popular Recipes', subtitle: 'Reader favorites loved around the world', items: popularItems },
+  { id: 'beginner', title: 'Beginner-Friendly', subtitle: 'Quick dishes with simple, accessible ingredients', items: beginnerItems },
 ];
 ---
 
-<Base title="Simple & Authentic Japanese Home Cooking — お家で作るかんたん和食">
+<Base title="Simple & Authentic Japanese Home Cooking | WASHOKU AT HOME">
   <div class="lp-center">
     <section class="lp-hero">
-      <h1>やってみよう！お家で作るかんたん和食</h1>
-      <p class="lp-lead">定番から最新まで、海外のキッチンでも作りやすい和食レシピを大公開！</p>
+      <h1>Cook Simple Japanese Food at Home</h1>
+      <p class="lp-lead">From everyday classics to comforting favorites, discover authentic Japanese recipes made easy for any kitchen.</p>
     </section>
 
     {rows.map((row) => (
@@ -55,8 +55,8 @@ const rows = [
 
         <div class="row-grid-3">
           {row.items.map((r) => {
-            const displayTitle = r.data.titleJa || r.data.title;
-            const displayCategory = categoryJaMap[r.data.category] || r.data.category;
+            const displayTitle = r.data.title;
+            const displayCategory = categoryEnMap[r.data.category] || r.data.category;
             const totalMinutes = (r.data.prepMinutes || 0) + (r.data.cookMinutes || 0);
 
             return (
@@ -65,16 +65,16 @@ const rows = [
                   <div class="card-thumb">
                     <img
                       src={r.data.image || `/images/${r.id.replace(/\.md$/, '')}.jpg`}
-                      alt=""
+                      alt={displayTitle}
                       loading="lazy"
                       onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     />
-                    <span style="display: none;">画像準備中</span>
+                    <span style="display: none;">Photo Coming Soon</span>
                   </div>
                   <div class="card-body">
                     <p class="card-meta">
                       <span class="tag">{displayCategory}</span>
-                      <span>約{totalMinutes}分</span>
+                      <span>{totalMinutes} min</span>
                     </p>
                     <h3 class="card-title">{displayTitle}</h3>
                     <p class="card-desc">{r.data.description}</p>
@@ -88,7 +88,7 @@ const rows = [
     ))}
 
     <div class="lp-more-wrap">
-      <a href="/recipes/" class="lp-more-btn">すべてのレシピを見る →</a>
+      <a href="/recipes/" class="lp-more-btn">View All Recipes →</a>
     </div>
   </div>
 </Base>
