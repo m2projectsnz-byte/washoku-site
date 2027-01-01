@@ -1,34 +1,38 @@
 ---
-title: "Pan-Seared Teriyaki Chicken"
+title: "Chicken Teriyaki"
 titleJa: "基本の照り焼きチキン"
 image: "/images/teriyaki-chicken.jpg"
-description: "フライパンひとつで15分。醤油・みりん・砂糖の黄金比で作る、甘辛い定番照り焼きチキン。"
-date: 2026-12-30
+description: "Juicy pan-seared chicken thighs glazed in a sweet and savory soy-mirin sauce. Ready in 15 minutes."
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
 cookMinutes: 10
 category: "Main"
-allergens: ["大豆", "小麦"]
+allergens: ["chicken", "wheat", "soy"]
 ingredients:
-  - item: "鶏もも肉（皮付き・一口大に切る）"
-    amount: "300 g"
-    note: "鶏むね肉でも代用可能"
-  - item: "醤油"
-    amount: "大さじ 2"
-  - item: "みりん"
-    amount: "大さじ 2"
-  - item: "砂糖"
-    amount: "大さじ 1"
-  - item: "サラダ油"
-    amount: "小さじ 1"
+  - item: "Boneless, skin-on chicken thighs"
+    amount: "300 g (about 1–2 pieces)"
+  - item: "Salt and black pepper"
+    amount: "a pinch"
+  - item: "Neutral cooking oil"
+    amount: "1 tsp"
+  - item: "Soy sauce (醤油)"
+    amount: "2 tbsp"
+  - item: "Mirin (みりん)"
+    amount: "2 tbsp"
+  - item: "Sake (料理酒)"
+    amount: "1 tbsp"
+  - item: "Sugar"
+    amount: "1 tbsp"
 steps:
-  - "鶏もも肉は余分な脂を取り除き、食べやすい一口大に切ります。"
-  - "フライパンに油を熱し、鶏肉の皮目を下にして中火で4〜5分焼きます。"
-  - "裏返してさらに3分焼き、キッチンペーパーでフライパンの余分な脂を拭き取ります。"
-  - "混ぜ合わせた醤油・みりん・砂糖を加え、中火で煮絡めて照りが出たら完成です。"
+  - "Trim excess fat from the chicken thighs and score the thicker parts so they cook evenly. Season lightly with salt and pepper."
+  - "Heat the oil in a frying pan over medium heat and place the chicken skin-side down. Sear for 4–5 minutes until golden and crispy."
+  - "Flip the chicken, cover with a lid, and cook over low heat for 4–5 minutes until cooked through."
+  - "Wipe away excess oil with a paper towel. Pour in the soy sauce, mirin, sake, and sugar."
+  - "Increase to medium heat and simmer, spooning the sauce over the chicken until thick and glossy. Slice into strips to serve."
 substitutes:
-  - "みりんが手に入らない場合は、料理酒（または辛口の白ワイン）大さじ2＋砂糖小さじ1で代用できます。"
-  - "グルテンフリーにする場合は、通常の醤油をたまり醤油（Tamari）に置き換えてください。"
+  - "If you don't have sake, simply increase the mirin to 2.5 tbsp or use dry white wine."
+  - "Chicken breast works too—slice it horizontally to thin it out and dust lightly with potato starch or cornstarch to keep it moist."
 ---
 
-炊きたての白いご飯にはもちろん、丼ぶりやサンドイッチの具材としても使いやすい定番レシピです。
+Delicious served hot over steamed rice, and equally tasty packed cold into a bento lunchbox.
