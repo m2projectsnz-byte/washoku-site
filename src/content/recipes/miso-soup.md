@@ -1,6 +1,7 @@
 ---
 title: "Classic Miso Soup with Tofu and Wakame"
 titleJa: "豆腐とわかめの味噌汁"
+tags: ["beginner"]
 image: "/images/miso-soup.jpg"
 description: "A simple everyday miso soup made with dashi, tofu and wakame. Ready in 15 minutes."
 date: 2026-12-22
