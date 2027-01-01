@@ -8,37 +8,30 @@ servings: 3
 prepMinutes: 10
 cookMinutes: 20
 category: "Main"
-allergens: ["soy", "wheat", "fish (dashi)"]
+allergens: ["大豆", "小麦"]
 ingredients:
-  - item: "thinly sliced beef or pork"
+  - item: "牛薄切り肉（または豚薄切り肉）"
     amount: "200 g"
-  - item: "potatoes, peeled and cut into chunks"
-    amount: "300 g"
-    note: "about 2 medium"
-  - item: "onion, cut into wedges"
-    amount: "1 medium"
-  - item: "carrot, cut into bite-sized chunks"
-    amount: "1/2 medium"
-  - item: "dashi stock"
-    amount: "300 ml"
-  - item: "soy sauce"
-    amount: "3 tbsp"
-  - item: "mirin"
-    amount: "2 tbsp"
-  - item: "sugar"
-    amount: "1.5 tbsp"
-  - item: "neutral cooking oil"
-    amount: "1 tbsp"
+  - item: "じゃがいも（一口大に切る）"
+    amount: "3 個"
+  - item: "玉ねぎ（くし切り）"
+    amount: "1 個"
+  - item: "にんじん（乱切り）"
+    amount: "1/2 本"
+  - item: "だし汁（または水）"
+    amount: "250 ml"
+  - item: "醤油・みりん・砂糖"
+    amount: "各大さじ 2"
+  - item: "サラダ油"
+    amount: "大さじ 1"
 steps:
-  - "Heat oil in a pot over medium heat and stir-fry the beef until it changes color."
-  - "Add the potatoes, carrot, and onion and stir for 2 minutes to coat with oil."
-  - "Pour in the dashi, sugar, and mirin. Bring to a boil and skim any foam from the surface."
-  - "Add the soy sauce, cover with a lid (or foil drop-lid), and simmer on medium-low for 15-18 minutes until potatoes are tender."
+  - "鍋に油を熱し、牛肉と野菜を中火で軽く炒めます。"
+  - "だし汁と砂糖・みりんを加え、煮立ったら表面のアクを取り除きます。"
+  - "醤油を加え、落とし蓋をして弱めの中火で15分ほど煮込みます。"
+  - "じゃがいもに竹串がスッと通ったら火を止め、少し冷まして味を染み込ませます。"
 substitutes:
-  - "Waxy potatoes such as Yukon Gold or red potatoes hold their shape best during simmering."
-  - "Pork shoulder slices are just as traditional as beef in eastern Japan."
+  - "落とし蓋がない場合は、クッキングシートやアルミホイルの中央に穴を開けて鍋にかぶせれば代用できます。"
+  - "薄切り牛肉がない場合は、すき焼き用スライス肉や細切れ肉、または豚肉でも美味しく作れます。"
 ---
 
-Nikujaga tastes even better after resting for 15 minutes off the heat as the flavors soak into the potatoes.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+一度冷ますことで野菜の中心まで甘辛い煮汁がしっかり染み込みます。
