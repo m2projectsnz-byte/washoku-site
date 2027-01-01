@@ -14,60 +14,171 @@ const { recipe } = Astro.props;
 const d = recipe.data;
 const { Content } = await render(recipe);
 
+const displayTitle = d.titleJa || d.title;
+const imageUrl = d.image || `/images/${recipe.id.replace(/\.md$/, '')}.jpg`;
+const totalMinutes = (d.prepMinutes || 0) + (d.cookMinutes || 0);
 const iso = (m: number) => `PT${m}M`;
+https://washoku-site.japanfood.workers.dev/
+const categoryJaMap: Record<string, string> = {
+  Main: '主菜・おかず',
+  Side: '副菜',
+  Rice: 'ご飯・丼もの',
+  Soup: '汁物',
+};
 
-// Google検索のレシピ表示(リッチリザルト)用の構造化データ
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Recipe',
-  name: d.title,
+  name: displayTitle,
+  image: [new URL(imageUrl, Astro.site).href],
   description: d.description,
   datePublished: d.date.toISOString().slice(0, 10),
   prepTime: iso(d.prepMinutes),
   cookTime: iso(d.cookMinutes),
-  totalTime: iso(d.prepMinutes + d.cookMinutes),
-  recipeYield: `${d.servings} servings`,
-  recipeCategory: d.category,
+  totalTime: iso(totalMinutes),
+  recipeYield: `${d.servings}人分`,
+  recipeCategory: categoryJaMap[d.category] || d.category,
   recipeCuisine: 'Japanese',
-  recipeIngredient: d.ingredients.map((i) => `${i.amount} ${i.item}`),
+  recipeIngredient: d.ingredients.map((i) => `${i.item} ${i.amount}`),
   recipeInstructions: d.steps.map((s) => ({ '@type': 'HowToStep', text: s })),
 };
 ---
 
-<Base title={`${d.title} — Washoku at Home`} description={d.description}>
+<Base title={`${displayTitle} | WASHOKU AT HOME`} description={d.description}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
-  <h1>{d.title}{d.titleJa && <span class="meta"> ({d.titleJa})</span>}</h1>
-  <p class="meta">
-    Prep {d.prepMinutes} min · Cook {d.cookMinutes} min · Serves {d.servings}
-  </p>
-  <p>{d.description}</p>
+  <article class="recipe-detail">
+    <nav class="breadcrumb">
+      <a href="/">ホーム</a> / <a href="/recipes/">レシピ一覧</a>
+    </nav>
 
-  <h2>Ingredients</h2>
-  <ul class="ingredients">
-    {d.ingredients.map((i) => (
-      <li>
-        {i.amount} {i.item}
-        {i.note && <span class="meta"> — {i.note}</span>}
-      </li>
-    ))}
-  </ul>
+    <header class="detail-head">
+      <span class="tag">{categoryJaMap[d.category] || d.category}</span>
+      <h1>{displayTitle}</h1>
+      <p class="meta">
+        下ごしらえ {d.prepMinutes}分 · 加熱 {d.cookMinutes}分（合計 約{totalMinutes}分） · {d.servings}人分
+      </p>
+      <p class="lead">{d.description}</p>
+    </header>
 
-  <h2>Instructions</h2>
-  <ol class="steps">
-    {d.steps.map((s) => <li>{s}</li>)}
-  </ol>
+    <div class="hero-photo">
+      <img src={imageUrl} alt={displayTitle} onerror="this.parentElement.style.display='none'" />
+    </div>
 
-  {d.substitutes.length > 0 && (
-    <>
-      <h2>Substitutions</h2>
-      <ul>{d.substitutes.map((s) => <li>{s}</li>)}</ul>
-    </>
-  )}
+    <section class="detail-box">
+      <h2>材料（{d.servings}人分）</h2>
+      <ul class="ingredients">
+        {d.ingredients.map((i) => (
+          <li>
+            <strong>{i.item}</strong>：{i.amount}
+            {i.note && <span class="meta">（{i.note}）</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
 
-  {d.allergens.length > 0 && (
-    <p class="meta"><strong>Allergens:</strong> {d.allergens.join(', ')}</p>
-  )}
+    <section class="detail-box">
+      <h2>作り方</h2>
+      <ol class="steps">
+        {d.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </section>
 
-  <Content />
+    {d.substitutes.length > 0 && (
+      <section class="detail-box sub-box">
+        <h2>海外で作る際の代用アイデア</h2>
+        <ul>{d.substitutes.map((s) => <li>{s}</li>)}</ul>
+      </section>
+    )}
+
+    {d.allergens.length > 0 && (
+      <p class="meta allergen-note">
+        <strong>主なアレルゲン目安：</strong> {d.allergens.join(' / ')}
+      </p>
+    )}
+
+    <div class="extra-body">
+      <Content />
+    </div>
+
+    <div class="back-footer">
+      <a href="/recipes/" class="back-btn">← レシピ一覧へ戻る</a>
+    </div>
+  </article>
 </Base>
+
+<style>
+  .recipe-detail {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.5rem 0 2.5rem;
+  }
+  .breadcrumb {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .breadcrumb a {
+    text-decoration: none;
+  }
+  .detail-head {
+    margin-bottom: 1.25rem;
+  }
+  .detail-head h1 {
+    margin: 0.4rem 0;
+    font-size: 1.8rem;
+  }
+  .lead {
+    font-size: 1rem;
+    color: #444;
+    margin: 0.5rem 0 0;
+  }
+  .hero-photo {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.75rem;
+    border: 1px solid var(--line);
+    max-height: 420px;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .detail-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .detail-box h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.4rem;
+  }
+  .sub-box {
+    background: #fdfaf4;
+  }
+  .allergen-note {
+    margin: 1rem 0;
+  }
+  .extra-body {
+    margin-top: 1.25rem;
+  }
+  .back-footer {
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .back-btn {
+    display: inline-block;
+    padding: 0.6rem 1.4rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+</style>
