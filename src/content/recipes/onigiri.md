@@ -1,32 +1,35 @@
 ---
-title: "Onigiri (Japanese Rice Balls)"
-titleJa: "ふっくら基本の塩おにぎり"
+title: "Salmon Onigiri (Japanese Rice Balls)"
+titleJa: "基本の鮭おにぎり"
 image: "/images/onigiri.jpg"
-description: "お米の甘みと塩加減が絶妙な日本のソウルフード。お好みの具材を入れてアレンジも自在。"
+description: "Warm short-grain rice filled with savory flaked salmon and wrapped in crisp nori seaweed."
 date: 2026-12-28
 servings: 2
-prepMinutes: 5
-cookMinutes: 0
-category: "Main"
-allergens: ["なし"]
+prepMinutes: 10
+cookMinutes: 5
+category: "Rice"
+allergens: ["fish", "sesame"]
 ingredients:
-  - item: "温かいご飯"
-    amount: "お茶碗 2杯分（約300g）"
-  - item: "塩"
-    amount: "小さじ 1/2弱"
-  - item: "焼き海苔"
-    amount: "1〜2 枚"
-    note: "お好みで"
-  - item: "お好みの具材（梅干し、焼き鮭、ツナマヨなど）"
-    amount: "適量"
+  - item: "Warm cooked Japanese short-grain rice"
+    amount: "300 g (about 2 bowls)"
+  - item: "Salmon fillet"
+    amount: "80 g"
+  - item: "Salt"
+    amount: "1/2 tsp"
+    note: "divided for seasoning fish and wet hands"
+  - item: "Toasted nori seaweed (焼き海苔)"
+    amount: "2 strips"
+  - item: "Toasted sesame seeds (白いりごま)"
+    amount: "1 tsp"
+    note: "optional"
 steps:
-  - "手を水で軽く濡らし、塩の半量（1個分）を手のひら全体に薄く伸ばします。"
-  - "温かいご飯の半量を手に乗せ、中央にくぼみを作って具材を入れ、周りのご飯で包みます。"
-  - "両手で三角形になるように、力を入れすぎずふんわりと3〜4回ほど形を整えながら握ります。"
-  - "もう1個も同様に握り、お好みで焼き海苔を巻いて完成です。"
+  - "Season the salmon lightly with salt. Pan-sear or broil for 4–5 minutes until fully cooked, remove skin and bones, and flake with a fork."
+  - "Moisten your palms with water and rub a pinch of salt evenly over them."
+  - "Scoop half the warm rice into your palm, make a small dent in the center for the flaked salmon, and fold the rice over to enclose it."
+  - "Shape gently into a triangle using light pressure so the grains stay airy, then wrap with a strip of nori."
 substitutes:
-  - "ラップを使って握ると衛生的で、持ち運びにも便利です。"
-  - "具材を入れずにシンプルに塩と海苔だけでも、お米本来の美味しさを楽しめます。"
+  - "Flaked canned tuna mixed with mayo and a drop of soy sauce makes an easy pantry filling."
+  - "Use a sheet of plastic wrap to shape the rice if it feels too hot to handle directly."
 ---
 
-強く握りすぎず、お米の粒の間に空気を含ませるように優しくまとめるのがふっくら仕上げるコツです。
+Wrap the nori just before eating for maximum crunch, or earlier so it softens and absorbs the savory flavor.
