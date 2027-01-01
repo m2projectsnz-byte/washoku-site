@@ -2,6 +2,7 @@
 title: "Tofu and Wakame Miso Soup"
 titleJa: "豆腐とわかめの味噌汁"
 image: "/images/miso-soup.jpg"
+tags: ["beginner"]
 description: "Classic everyday Japanese miso soup with silky tofu, tender wakame seaweed, and aromatic dashi broth."
 date: 2026-12-28
 servings: 2
