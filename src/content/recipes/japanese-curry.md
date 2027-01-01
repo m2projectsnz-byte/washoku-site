@@ -3,7 +3,7 @@ title: "Quick Japanese Chicken Curry"
 titleJa: "定番の日本風チキンカレー"
 image: "/images/katsu-curry.jpg"
 description: "Rich, mild, and comforting Japanese curry made with store-bought curry roux blocks and everyday vegetables."
-date: 2026-12-23
+date: 2026-12-25
 servings: 3
 prepMinutes: 10
 cookMinutes: 15
