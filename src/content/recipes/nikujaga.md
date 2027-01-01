@@ -1,37 +1,47 @@
 ---
-title: "Nikujaga (Simmered Beef and Potatoes)"
+title: "Nikujaga (Japanese Meat and Potato Stew)"
 titleJa: "ほっこり肉じゃが"
 image: "/images/nikujaga.jpg"
-description: "じゃがいもと牛肉の旨みが染み込んだ、ほっとする味わいの日本の代表的な煮物料理。"
-date: 2026-12-29
+description: "Comforting home-style stew with tender potatoes, thinly sliced beef, and onions simmered in sweet dashi broth."
+date: 2026-12-28
 servings: 3
 prepMinutes: 10
 cookMinutes: 20
 category: "Main"
-allergens: ["大豆", "小麦"]
+allergens: ["beef", "wheat", "soy", "fish"]
 ingredients:
-  - item: "牛薄切り肉（または豚薄切り肉）"
-    amount: "200 g"
-  - item: "じゃがいも（一口大に切る）"
-    amount: "3 個"
-  - item: "玉ねぎ（くし切り）"
-    amount: "1 個"
-  - item: "にんじん（乱切り）"
-    amount: "1/2 本"
-  - item: "だし汁（または水）"
-    amount: "250 ml"
-  - item: "醤油・みりん・砂糖"
-    amount: "各大さじ 2"
-  - item: "サラダ油"
-    amount: "大さじ 1"
+  - item: "Thinly sliced beef"
+    amount: "150 g"
+    note: "thinly sliced pork also works well"
+  - item: "Potatoes"
+    amount: "3 medium"
+  - item: "Onion"
+    amount: "1 medium"
+  - item: "Carrot"
+    amount: "1/2 medium"
+  - item: "Shirataki noodles (しらたき)"
+    amount: "100 g"
+    note: "optional"
+  - item: "Neutral cooking oil"
+    amount: "1 tbsp"
+  - item: "Dashi stock (だし汁)"
+    amount: "200 ml"
+  - item: "Soy sauce (醤油)"
+    amount: "2.5 tbsp"
+  - item: "Mirin (みりん)"
+    amount: "2 tbsp"
+  - item: "Sugar"
+    amount: "1.5 tbsp"
+  - item: "Sake (料理酒)"
+    amount: "1 tbsp"
 steps:
-  - "鍋に油を熱し、牛肉と野菜を中火で軽く炒めます。"
-  - "だし汁と砂糖・みりんを加え、煮立ったら表面のアクを取り除きます。"
-  - "醤油を加え、落とし蓋をして弱めの中火で15分ほど煮込みます。"
-  - "じゃがいもに竹串がスッと通ったら火を止め、少し冷まして味を染み込ませます。"
+  - "Cut the potatoes and carrot into bite-sized chunks, slice the onion into wedges, and cut the beef and shirataki into manageable lengths."
+  - "Heat the oil in a pot over medium heat and sauté the beef until it changes color. Add the vegetables and shirataki, tossing to coat in oil."
+  - "Pour in the dashi stock, soy sauce, mirin, sugar, and sake. Bring to a boil and skim off any foam."
+  - "Place a drop lid (otoshibuta) or a sheet of foil directly over the ingredients. Simmer on low-medium heat for 15–20 minutes until the potatoes are fork-tender."
 substitutes:
-  - "落とし蓋がない場合は、クッキングシートやアルミホイルの中央に穴を開けて鍋にかぶせれば代用できます。"
-  - "薄切り牛肉がない場合は、すき焼き用スライス肉や細切れ肉、または豚肉でも美味しく作れます。"
+  - "Waxy potatoes (like Yukon Gold or red potatoes) hold their shape best during simmering."
+  - "No dashi on hand? Mix 200 ml water with 1/2 tsp dashi powder (顆粒だし)."
 ---
 
-一度冷ますことで野菜の中心まで甘辛い煮汁がしっかり染み込みます。
+Like many stews, nikujaga tastes even better after resting for a few hours so the flavors soak deep into the potatoes.
