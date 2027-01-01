@@ -46,11 +46,6 @@ const beginnerItems = fillToThree(
 // 2. Fill Latest Recipes with the remaining unused recipes
 const latestItems = fillToThree(allRecipes, usedIds);
 
-// Categorize rows (supports tags + auto-fill)
-const latestItems = allRecipes.slice(0, 3);
-const popularItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('popular')));
-const beginnerItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('beginner')));
-
 const rows = [
   { id: 'latest', title: 'Latest Recipes', subtitle: 'Newly added home-style dishes', items: latestItems },
   { id: 'popular', title: 'Popular Recipes', subtitle: 'Reader favorites loved around the world', items: popularItems },
