@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Request a Recipe | WASHOKU AT HOME"
+  description="Have a Japanese dish you'd love to cook at home? Send us your recipe request!"
+>
+  <div class="req-container">
+    <header class="req-header">
+      <a href="/" class="back-link">← Back to Home</a>
+      <h1>Request a Recipe</h1>
+      <p class="req-lead">
+        Is there a Japanese dish you've tried at a restaurant or seen in anime that you'd love to cook at home? Let us know below!
+      </p>
+    </header>
+
+    <div class="req-card">
+      {/* ▼ actionのURLはFormspree等で発行したご自身のURLに書き換えてください */}
+      <form action="https://formspree.io" method="POST" class="req-form">
+        <div class="form-group">
+          <label for="dishName">Dish Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="dishName"
+            name="dishName"
+            placeholder="e.g., Katsudon, Okonomiyaki, Matcha Pudding, Ramen..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="dietary">Dietary Preferences or Notes (Optional)</label>
+          <select id="dietary" name="dietary">
+            <option value="Standard">No specific preference (Standard)</option>
+            <option value="Quick">Quick & Easy (Under 15 mins)</option>
+            <option value="Vegetarian / Vegan">Vegetarian / Vegan friendly</option>
+            <option value="Gluten-Free">Gluten-Free adaptable</option>
+            <option value="Pantry-Friendly">Easy-to-find supermarket ingredients</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message or Details (Optional)</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Tell us anything specific—like a regional style, level of spiciness, or ingredients you have trouble finding."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Your Email (Optional)</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="If you'd like us to notify you when the recipe is published"
+          />
+        </div>
+
+        <button type="submit" class="submit-btn">Send Request →</button>
+      </form>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .req-container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3.5rem;
+  }
+  .req-header {
+    margin-bottom: 1.5rem;
+  }
+  .back-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #b83b2a;
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  .req-header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+  .req-lead {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+  }
+  .req-card {
+    background: #fff;
+    border: 1px solid #e5e2dc;
+    border-radius: 12px;
+    padding: 1.75rem;
+  }
+  .req-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-group label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #333;
+  }
+  .required {
+    color: #b83b2a;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    border: 1px solid #d5d0c5;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #b83b2a;
+  }
+  .submit-btn {
+    margin-top: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background: #b83b2a;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .submit-btn:hover {
+    opacity: 0.9;
+  }
+</style>
