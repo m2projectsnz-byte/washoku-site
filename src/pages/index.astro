@@ -17,15 +17,34 @@ const categoryEnMap: Record<string, string> = {
   Dessert: 'Sweets & Desserts',
 };
 
-// Helper to ensure each row always has 3 items
-const fillToThree = (list: typeof allRecipes) => {
-  const result = [...list];
+// Helper to ensure each row always has 3 unique items (no duplicates across rows)
+const fillToThree = (list: typeof allRecipes, usedIds: Set<string>) => {
+  const result = list.filter((r) => !usedIds.has(r.id)).slice(0, 3);
   for (const item of allRecipes) {
     if (result.length >= 3) break;
-    if (!result.some((r) => r.id === item.id)) result.push(item);
+    if (!usedIds.has(item.id) && !result.some((r) => r.id === item.id)) {
+      result.push(item);
+    }
   }
-  return result.slice(0, 3);
+  result.forEach((r) => usedIds.add(r.id));
+  return result;
 };
+
+// Track already displayed recipe IDs so no recipe appears twice
+const usedIds = new Set<string>();
+
+// 1. Pick Popular & Beginner first based on tags
+const popularItems = fillToThree(
+  allRecipes.filter((r) => r.data.tags?.includes('popular')),
+  usedIds
+);
+const beginnerItems = fillToThree(
+  allRecipes.filter((r) => r.data.tags?.includes('beginner')),
+  usedIds
+);
+
+// 2. Fill Latest Recipes with the remaining unused recipes
+const latestItems = fillToThree(allRecipes, usedIds);
 
 // Categorize rows (supports tags + auto-fill)
 const latestItems = allRecipes.slice(0, 3);
