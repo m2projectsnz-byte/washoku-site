@@ -9,31 +9,29 @@ servings: 2
 prepMinutes: 5
 cookMinutes: 10
 category: "Soup"
-allergens: ["soy", "fish (dashi)"]
+allergens: ["大豆", "魚介（だし）"]
 ingredients:
-  - item: "dashi stock"
+  - item: "だし汁"
     amount: "400 ml"
-    note: "instant dashi granules dissolved in hot water works well"
-  - item: "silken or firm tofu, cubed"
+    note: "顆粒だしを湯に溶かしたものでも可"
+  - item: "絹ごし豆腐または木綿豆腐（さいの目切り）"
     amount: "100 g"
-  - item: "dried wakame seaweed"
-    amount: "1 tsp"
-  - item: "miso paste"
-    amount: "2 tbsp"
-    note: "about 30 g"
-  - item: "green onion, thinly sliced"
-    amount: "1 stalk"
+  - item: "乾燥わかめ"
+    amount: "小さじ 1"
+  - item: "味噌"
+    amount: "大さじ 2"
+    note: "約30g"
+  - item: "小ねぎ（小口切り）"
+    amount: "1 本分"
 steps:
-  - "Soak the dried wakame in water for about 5 minutes, then drain."
-  - "Heat the dashi in a small pot over medium heat until it is just below boiling."
-  - "Add the tofu and wakame and warm through for 1-2 minutes."
-  - "Turn the heat to low. Put the miso in a ladle, dissolve it into the soup with a spoon or chopsticks, and do not let the soup boil afterwards."
-  - "Serve immediately, topped with the green onion."
+  - "乾燥わかめは水で5分ほど戻し、水気を切っておきます。"
+  - "小鍋にだし汁を入れて中火にかけ、沸騰直前まで温めます。"
+  - "豆腐とわかめを加え、1〜2分ほど温めます。"
+  - "弱火にしてお玉に味噌を入れ、箸やスプーンで少しずつ溶き入れます（風味が飛ぶため沸騰させないのがコツです）。"
+  - "お椀に注ぎ、小ねぎを散らしてすぐにいただきます。"
 substitutes:
-  - "No dashi? Use a mild vegetable or kombu stock for a vegetarian version."
-  - "White miso is mild and sweet; red miso is stronger and saltier. Adjust the amount to taste."
+  - "かつおだしがない場合やベジタリアン仕様にしたい場合は、昆布だしや野菜ブイヨンで代用できます。"
+  - "白味噌は甘くやさしい味、赤味噌はコクと塩味が強めなので好みに合わせて量を調整してください。"
 ---
 
-Miso soup is a staple of the Japanese table. Try adding sliced mushrooms, potato or spinach for variety.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+日本の食卓に欠かせない基本の汁物です。薄切りにしたきのこ、じゃがいも、ほうれん草などを加えても美味しく作れます。
