@@ -3,7 +3,7 @@ title: "Oyakodon (Chicken and Egg Rice Bowl)"
 titleJa: "とろとろ親子丼"
 tags: ["popular"]
 image: "/images/oyakodon.jpg"
-description: "Tender chicken and onion simmered in sweet-savory dashi and bound with softly set eggs over rice."
+description: "鶏肉と玉ねぎを甘辛いだしで煮て、ふわとろ卵でとじた15分で作れる満足どんぶり。"
 date: 2026-12-26
 servings: 2
 prepMinutes: 5
