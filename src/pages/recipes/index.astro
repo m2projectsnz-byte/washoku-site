@@ -2,66 +2,66 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
-// 1. 公開済みレシピを新しい順にすべて取得
+// 1. Get all published recipes sorted by newest first
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// カテゴリの日本語変換マップ（トップページと統一）
-const categoryJaMap: Record<string, string> = {
-  Main: '主菜・おかず',
-  Side: '副菜',
-  Rice: 'ご飯・丼もの',
-  Soup: '汁物',
-  Noodle: '麺類',
-  Dessert: '甘味・おやつ',
+// Category display labels in English (consistent with homepage)
+const categoryEnMap: Record<string, string> = {
+  Main: 'Main Dish',
+  Side: 'Side Dish',
+  Rice: 'Rice & Bowls',
+  Soup: 'Soup',
+  Noodle: 'Noodles',
+  Dessert: 'Sweets & Desserts',
 };
 
-// 登録されているレシピからカテゴリ一覧を自動生成
+// Auto-generate category list from existing recipes
 const rawCategories = [...new Set(allRecipes.map((r) => r.data.category).filter(Boolean))];
 ---
 
-<Base title="すべてのレシピ一覧 | WASHOKU AT HOME">
+<Base title="All Japanese Recipes | WASHOKU AT HOME">
   <div class="list-container">
     <div class="list-header">
-      <a href="/" class="back-link">← トップページへ戻る</a>
-      <h1>すべての和食レシピ一覧</h1>
+      <a href="/" class="back-link">← Back to Home</a>
+      <h1>All Japanese Recipes</h1>
       <p class="list-lead">
-        料理名・食材名での検索や、カテゴリ・時短メニューでの絞り込みができます（全 <span id="recipeCount">{allRecipes.length}</span> 件）
+        Search by dish or ingredient, or filter by category and quick meals (<span id="recipeCount">{allRecipes.length}</span> recipes)
       </p>
     </div>
 
-    {/* 検索窓と絞り込みボタン */}
+    {/* Search input and filter buttons */}
     <div class="filter-panel">
       <input
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="料理名・材料で検索（例：鶏肉、醤油、卵、味噌汁...）"
+        placeholder="Search by dish or ingredient (e.g., chicken, soy sauce, tofu, egg...)"
       />
 
       <div class="filter-buttons" id="categoryButtons">
-        <button type="button" class="filter-btn active" data-filter="ALL">すべて</button>
+        <button type="button" class="filter-btn active" data-filter="ALL">All</button>
         {rawCategories.map((cat) => (
           <button type="button" class="filter-btn" data-filter={cat}>
-            {categoryJaMap[cat] || cat}
+            {categoryEnMap[cat] || cat}
           </button>
         ))}
         <button type="button" class="filter-btn quick-btn" data-filter="QUICK">
-          ⚡ 15分以内（時短）
+          ⚡ Under 15 min
         </button>
       </div>
     </div>
 
-    {/* レシピ一覧グリッド */}
+    {/* Recipe grid */}
     <div class="recipe-grid" id="recipeGrid">
       {allRecipes.map((r) => {
-        const displayTitle = r.data.titleJa || r.data.title;
-        const displayCategory = categoryJaMap[r.data.category] || r.data.category;
+        const displayTitle = r.data.title;
+        const displayCategory = categoryEnMap[r.data.category] || r.data.category;
         const totalMinutes = (r.data.prepMinutes || 0) + (r.data.cookMinutes || 0);
-        // 検索対象テキスト（タイトル・説明・材料名をまとめる）
+        // Search index text (includes English title, Japanese title, description, category, ingredients)
         const ingredientsText = r.data.ingredients?.map((i) => i.item).join(' ') || '';
-        const searchBlob = `${displayTitle} ${r.data.title} ${r.data.description} ${displayCategory} ${ingredientsText}`.toLowerCase();
+        const searchBlob = `${displayTitle} ${r.data.titleJa || ''} ${r.data.description} ${displayCategory} ${ingredientsText}`.toLowerCase();
 
         return (
           <article
@@ -74,16 +74,16 @@ const rawCategories = [...new Set(allRecipes.map((r) => r.data.category).filter(
               <div class="card-thumb">
                 <img
                   src={r.data.image || `/images/${r.id.replace(/\.md$/, '')}.jpg`}
-                  alt=""
+                  alt={displayTitle}
                   loading="lazy"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                 />
-                <span style="display: none;">画像準備中</span>
+                <span style="display: none;">Photo Coming Soon</span>
               </div>
               <div class="card-body">
                 <p class="card-meta">
                   <span class="tag">{displayCategory}</span>
-                  <span>約{totalMinutes}分</span>
+                  <span>{totalMinutes} min</span>
                 </p>
                 <h2 class="card-title">{displayTitle}</h2>
                 <p class="card-desc">{r.data.description}</p>
@@ -94,10 +94,10 @@ const rawCategories = [...new Set(allRecipes.map((r) => r.data.category).filter(
       })}
     </div>
 
-    {/* 検索ヒット0件のときのメッセージ */}
+    {/* Empty state message */}
     <div id="emptyMessage" class="empty-message" style="display: none;">
-      <p>条件に一致するレシピが見つかりませんでした。</p>
-      <button type="button" id="resetBtn" class="reset-btn">検索条件をリセットする</button>
+      <p>No recipes found matching your search.</p>
+      <button type="button" id="resetBtn" class="reset-btn">Reset Filters</button>
     </div>
   </div>
 </Base>
@@ -132,7 +132,7 @@ const rawCategories = [...new Set(allRecipes.map((r) => r.data.category).filter(
     color: #555;
   }
 
-  /* 検索・絞り込みパネル */
+  /* Search & filter panel */
   .filter-panel {
     background: #fff;
     border: 1px solid #e5e2dc;
@@ -178,7 +178,7 @@ const rawCategories = [...new Set(allRecipes.map((r) => r.data.category).filter(
     color: #fff;
   }
 
-  /* カード一覧（トップページと統一デザイン） */
+  /* Card grid (consistent with homepage) */
   .recipe-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
