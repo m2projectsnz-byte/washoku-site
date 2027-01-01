@@ -1,37 +1,34 @@
 ---
-title: "Spinach Ohitashi (Chilled Greens in Dashi)"
-titleJa: "ほうれん草のおひたし"
-tags: ["beginner"]
-image: "/images/spinach-ohitashi.jpg"
-description: "サッと茹でたほうれん草にだし醤油を絡めるだけ。あと一品欲しいときのヘルシー副菜"
-date: 2026-12-24
+title: "Spinach Ohitashi (Boiled Spinach with Dashi)"
+titleJa: "基本のほうれん草のおひたし"
+image: "/images/ohitashi.jpg"
+description: "だしの風味が優しく香る、あと一品欲しいときに重宝するヘルシーな和食の定番副菜。"
+date: 2026-12-28
 servings: 2
 prepMinutes: 5
-cookMinutes: 3
+cookMinutes: 5
 category: "Side"
-allergens: ["soy", "wheat", "fish (dashi)"]
+allergens: ["小麦", "大豆", "魚介（だし）"]
 ingredients:
-  - item: "fresh spinach"
-    amount: "200 g"
-  - item: "dashi stock"
-    amount: "3 tbsp"
-  - item: "soy sauce"
-    amount: "1 tbsp"
-  - item: "mirin"
-    amount: "1 tsp"
-    note: "microwaved 15 seconds to evaporate alcohol"
-  - item: "bonito flakes or toasted sesame seeds"
-    amount: "1 tbsp"
+  - item: "ほうれん草"
+    amount: "1 束（約200g）"
+  - item: "かつお節"
+    amount: "適量"
+  - item: "だし汁"
+    amount: "大さじ 3"
+  - item: "醤油"
+    amount: "大さじ 1"
+  - item: "みりん"
+    amount: "小さじ 1"
+    note: "耐熱容器に入れレンジで20秒加熱してアルコールを飛ばす"
 steps:
-  - "Mix the cooled dashi, soy sauce, and mirin in a shallow bowl."
-  - "Blanch the spinach in boiling water for 45-60 seconds, then transfer immediately to cold water."
-  - "Squeeze the spinach firmly to remove excess water and cut into 4 cm lengths."
-  - "Toss the spinach in the dashi dressing and top with bonito flakes or sesame seeds."
+  - "鍋にたっぷりのお湯を沸かして塩少々（分量外）を入れ、ほうれん草を根元から入れて約1分茹でます。"
+  - "すぐに冷水に取って色止めをし、水気をしっかり絞ってから3〜4cmの長さに切ります。"
+  - "ボウルにだし汁・醤油・アルコールを飛ばしたみりんを混ぜ合わせ、ほうれん草を加えてよく和えます。"
+  - "器に盛り付け、かつお節をたっぷりのせて完成です。"
 substitutes:
-  - "Baby spinach works great and only needs 30 seconds in boiling water."
-  - "Skip bonito flakes and use kombu dashi for a fully vegan side dish."
+  - "ほうれん草の代わりに小松菜や青梗菜、春菊でも同じ作り方で美味しく作れます。"
+  - "かつお節の代わりに白いりごまを振っても香ばしく仕上がります。"
 ---
 
-Squeezing the spinach well before dressing keeps the dashi flavor bright and prevents dilution.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+茹でた後に水気をしっかり絞ることで、だし汁が薄まらず上品な味わいに仕上がります。
