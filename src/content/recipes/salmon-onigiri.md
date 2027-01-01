@@ -1,39 +1,32 @@
 ---
-title: "Salted Salmon Rice Balls (Onigiri)"
-titleJa: "基本の鮭おにぎり"
-tags: ["beginner"]
+title: "Onigiri (Japanese Rice Balls)"
+titleJa: "ふっくら基本の塩おにぎり"
 image: "/images/onigiri.jpg"
-description: "ほぐした焼き鮭と炊きたてご飯を海苔で包んだ、手軽で奥深い日本のソウルフード。"
-date: 2026-12-23
+description: "お米の甘みと塩加減が絶妙な日本のソウルフード。お好みの具材を入れてアレンジも自在。"
+date: 2026-12-28
 servings: 2
-prepMinutes: 10
-cookMinutes: 5
-category: "Rice"
-allergens: ["fish", "sesame"]
+prepMinutes: 5
+cookMinutes: 0
+category: "Main"
+allergens: ["なし"]
 ingredients:
-  - item: "warm cooked Japanese short-grain rice"
-    amount: "300 g"
-    note: "about 2 bowls"
-  - item: "salmon fillet"
-    amount: "80 g"
-  - item: "salt"
-    amount: "1/2 tsp"
-    note: "divided for salmon and hands"
-  - item: "toasted nori seaweed strips"
-    amount: "2 sheets"
-  - item: "toasted sesame seeds"
-    amount: "1 tsp"
-    note: "optional"
+  - item: "温かいご飯"
+    amount: "お茶碗 2杯分（約300g）"
+  - item: "塩"
+    amount: "小さじ 1/2弱"
+  - item: "焼き海苔"
+    amount: "1〜2 枚"
+    note: "お好みで"
+  - item: "お好みの具材（梅干し、焼き鮭、ツナマヨなど）"
+    amount: "適量"
 steps:
-  - "Sprinkle the salmon with a pinch of salt and pan-sear or broil for 4-5 minutes until cooked through, then flake with a fork."
-  - "Wet your hands lightly with water and rub a pinch of salt onto your palms."
-  - "Place half the warm rice in your hand, press a spoonful of flaked salmon into the center, and cover with more rice."
-  - "Gently shape into a firm triangle without squeezing too tightly, then wrap with a strip of nori."
+  - "手を水で軽く濡らし、塩の半量（1個分）を手のひら全体に薄く伸ばします。"
+  - "温かいご飯の半量を手に乗せ、中央にくぼみを作って具材を入れ、周りのご飯で包みます。"
+  - "両手で三角形になるように、力を入れすぎずふんわりと3〜4回ほど形を整えながら握ります。"
+  - "もう1個も同様に握り、お好みで焼き海苔を巻いて完成です。"
 substitutes:
-  - "Canned tuna mixed with a touch of mayonnaise and soy sauce makes a classic alternative filling."
-  - "If shaping by hand feels hot, place the rice inside a piece of plastic wrap to form the triangle."
+  - "ラップを使って握ると衛生的で、持ち運びにも便利です。"
+  - "具材を入れずにシンプルに塩と海苔だけでも、お米本来の美味しさを楽しめます。"
 ---
 
-Wrap the nori right before eating if you prefer it crisp, or earlier if you like it soft and savory.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+強く握りすぎず、お米の粒の間に空気を含ませるように優しくまとめるのがふっくら仕上げるコツです。
