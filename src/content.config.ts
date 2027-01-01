@@ -23,6 +23,7 @@ const recipes = defineCollection({
     ),
     steps: z.array(z.string()),
     substitutes: z.array(z.string()).default([]),
+    tags: z.array(z.string()).default([]), // ← この1行を追加
     draft: z.boolean().default(false),
   }),
 });
