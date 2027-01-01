@@ -2,6 +2,7 @@
 title: "Spinach Ohitashi (Blanched Spinach in Dashi)"
 titleJa: "ほうれん草のおひたし"
 image: "/images/spinach-ohitashi.jpg"
+tags: ["beginner"]
 description: "Tender blanched spinach steeped in savory dashi soy sauce and topped with bonito flakes. A clean, healthy side dish."
 date: 2026-12-28
 servings: 2
