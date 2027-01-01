@@ -1,42 +1,41 @@
 ---
-title: "Quick Japanese Chicken Curry"
-titleJa: "定番の日本風チキンカレー"
-tags: ["popular"]
-image: "/images/katsu-curry.jpg"
-description: "市販のカレールウと身近な野菜で手軽に作れる、まろやかでコクのある日本の家庭カレー。"
-date: 2026-12-25
-servings: 3
-prepMinutes: 10
-cookMinutes: 15
+title: "Japanese Curry Rice"
+titleJa: "定番のポークカレーライス"
+image: "/images/curry-rice.jpg"
+description: "野菜とお肉の旨味が溶け込んだ、市販のカレールーで手軽に作れる日本の国民食。"
+date: 2026-12-28
+servings: 4
+prepMinutes: 15
+cookMinutes: 25
 category: "Main"
-allergens: ["wheat", "soy"]
+allergens: ["豚肉", "小麦", "乳成分", "大豆"]
 ingredients:
-  - item: "boneless chicken thigh, cubed"
-    amount: "250 g"
-  - item: "onion, sliced"
-    amount: "1 medium"
-  - item: "potato, cubed"
-    amount: "1 medium"
-  - item: "carrot, sliced"
-    amount: "1/2 medium"
-  - item: "water"
-    amount: "450 ml"
-  - item: "Japanese curry roux blocks"
-    amount: "3 cubes"
-    note: "about 60-70 g"
-  - item: "neutral cooking oil"
-    amount: "1 tbsp"
+  - item: "豚こま切れ肉（またはカレー用ブロック肉）"
+    amount: "200 g"
+  - item: "玉ねぎ"
+    amount: "1.5 個"
+  - item: "じゃがいも"
+    amount: "2 個"
+  - item: "にんじん"
+    amount: "1 本"
+  - item: "市販のカレールー"
+    amount: "1/2 箱（約100g）"
+  - item: "サラダ油"
+    amount: "大さじ 1"
+  - item: "水"
+    amount: "650 ml"
+    note: "使用するルーの箱の記載に合わせて調整"
+  - item: "温かいご飯"
+    amount: "4 皿分"
 steps:
-  - "Heat oil in a pot over medium heat and sauté the sliced onion for 3-4 minutes until translucent."
-  - "Add the chicken, potato, and carrot and cook for 2 minutes."
-  - "Pour in the water, bring to a boil, and simmer covered for 10-12 minutes until the vegetables are tender."
-  - "Turn off the heat, break the curry roux blocks into the pot, and stir until completely dissolved."
-  - "Simmer on low heat for 2-3 minutes until thickened, then serve alongside steamed rice."
+  - "野菜と肉は食べやすい一口大に切ります（玉ねぎは薄切りにすると早く火が通りとろみが出ます）。"
+  - "厚手の鍋にサラダ油を中火で熱し、玉ねぎがしんなりして少し色づくまで炒めます。"
+  - "肉を加えて色が変わるまで炒め、にんじんとじゃがいもを加えてさらに2分ほど炒め合わせます。"
+  - "水を加えて強火にし、沸騰したらアクを取りながら弱火〜中火で約15分、野菜が柔らかくなるまで煮込みます。"
+  - "一旦火を止めてカレールーを割り入れてよく溶かし、再び弱火でとろみがつくまで5〜10分ほど煮込んで完成です。"
 substitutes:
-  - "Japanese curry blocks (such as Golden Curry or Vermont Curry) are widely available in international aisles of supermarkets."
-  - "Stir in 1 tsp grated apple or honey at the end for an authentic homestyle sweetness."
+  - "お肉は牛肉や鶏もも肉に代えても美味しく作れます。"
+  - "仕上げにソースやケチャップを小さじ1ほど加えると、コクと深みが増します。"
 ---
 
-Japanese curry is thicker and milder than South Asian curries and is a weeknight staple across Japan.
-
-> This is a sample recipe to test the site. Replace it with your own tested recipes.
+翌日はさらに味が馴染んで美味しくなるため、多めに作ってアレンジを楽しむのもおすすめです。
