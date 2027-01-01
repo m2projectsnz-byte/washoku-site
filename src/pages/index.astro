@@ -2,27 +2,35 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
-// 1. 全レシピを公開日新しい順に取得
+// 1. 公開済みレシピを新しい順に取得
 const allRecipes = (await getCollection('recipes', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-// 2. 上段：最新レシピ（日付が新しい順に3つ）
+// 英語カテゴリの日本語変換マップ
+const categoryJaMap: Record<string, string> = {
+  Main: '主菜・おかず',
+  Side: '副菜',
+  Rice: 'ご飯・丼もの',
+  Soup: '汁物',
+  Noodle: '麺類',
+  Dessert: '甘味・おやつ',
+};
+
+// 不足時の自動補完ヘルパー
+const fillToThree = (list: typeof allRecipes) => {
+  const result = [...list];
+  for (const item of allRecipes) {
+    if (result.length >= 3) break;
+    if (!result.some((r) => r.id === item.id)) result.push(item);
+  }
+  return result.slice(0, 3);
+};
+
+// 上段・中段・下段の振り分け（tags対応＋自動補完）
 const latestItems = allRecipes.slice(0, 3);
-
-// 3. 中段：人気レシピ（tags に "popular" が含まれるものを優先し、不足分は他から補完）
-const popularTagged = allRecipes.filter((r) => r.data.tags?.includes('popular'));
-const popularItems = [
-  ...popularTagged,
-  ...allRecipes.filter((r) => !popularTagged.some((p) => p.id === r.id)),
-].slice(0, 3);
-
-// 4. 下段：初心者向けレシピ（tags に "beginner" が含まれるものを優先し、不足分は他から補完）
-const beginnerTagged = allRecipes.filter((r) => r.data.tags?.includes('beginner'));
-const beginnerItems = [
-  ...beginnerTagged,
-  ...allRecipes.filter((r) => !beginnerTagged.some((b) => b.id === r.id)),
-].slice(0, 3);
+const popularItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('popular')));
+const beginnerItems = fillToThree(allRecipes.filter((r) => r.data.tags?.includes('beginner')));
 
 const rows = [
   { id: 'latest', title: '最新レシピ', subtitle: '新しく追加された家庭料理（3選）', items: latestItems },
@@ -31,11 +39,11 @@ const rows = [
 ];
 ---
 
-<Base title="Japanese Home Cooking Recipes">
+<Base title="WASHOKU AT HOME — お家で作るかんたん和食レシピ">
   <div class="lp-center">
     <section class="lp-hero">
       <h1>やってみよう！お家で作るかんたん和食</h1>
-      <p class="lp-lead">定番から最新まで誰でも作れる和食のレシピを大公開！</p>
+      <p class="lp-lead">定番から最新まで、海外のキッチンでも作りやすい和食レシピを大公開！</p>
     </section>
 
     {rows.map((row) => (
@@ -46,35 +54,42 @@ const rows = [
         </div>
 
         <div class="row-grid-3">
-          {row.items.map((r) => (
-            <article class="recipe-card">
-              <a href={`/recipes/${r.id}/`} class="card-link">
-                <div class="card-thumb">
-                  {r.data.image ? (
+          {row.items.map((r) => {
+            const displayTitle = r.data.titleJa || r.data.title;
+            const displayCategory = categoryJaMap[r.data.category] || r.data.category;
+            const totalMinutes = (r.data.prepMinutes || 0) + (r.data.cookMinutes || 0);
+
+            return (
+              <article class="recipe-card">
+                <a href={`/recipes/${r.id}/`} class="card-link">
+                  <div class="card-thumb">
                     <img
-                      src={r.data.image}
-                      alt={r.data.title}
-                      style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                      src={r.data.image || `/images/${r.id.replace(/\.md$/, '')}.jpg`}
+                      alt={displayTitle}
                       loading="lazy"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                     />
-                  ) : (
-                    <span>No Image</span>
-                  )}
-                </div>
-                <div class="card-body">
-                  <p class="card-meta">
-                    <span class="tag">{r.data.category}</span>
-                    {(r.data.prepMinutes || 0) + (r.data.cookMinutes || 0)} min
-                  </p>
-                  <h3 class="card-title">{r.data.title}</h3>
-                  <p class="card-desc">{r.data.description}</p>
-                </div>
-              </a>
-            </article>
-          ))}
+                    <span style="display: none;">画像準備中</span>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-meta">
+                      <span class="tag">{displayCategory}</span>
+                      <span>約{totalMinutes}分</span>
+                    </p>
+                    <h3 class="card-title">{displayTitle}</h3>
+                    <p class="card-desc">{r.data.description}</p>
+                  </div>
+                </a>
+              </article>
+            );
+          })}
         </div>
       </section>
     ))}
+
+    <div class="lp-more-wrap">
+      <a href="/recipes/" class="lp-more-btn">すべてのレシピを見る →</a>
+    </div>
   </div>
 </Base>
 
@@ -87,7 +102,6 @@ const rows = [
   .lp-hero {
     text-align: center;
     padding: 1.5rem 0 2rem;
-    /*border-bottom: 1px solid #e5e2dc;*/
     margin-bottom: 2rem;
   }
   .lp-hero h1 {
@@ -122,9 +136,14 @@ const rows = [
   }
   .recipe-card {
     background: #fff;
-    /*border: 1px solid #e5e2dc;*/
+    border: 1px solid #e5e2dc;
     border-radius: 10px;
     overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   }
   .card-link {
     display: flex;
@@ -143,6 +162,12 @@ const rows = [
     font-size: 0.85rem;
     overflow: hidden;
   }
+  .card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .card-body {
     padding: 1rem;
     display: flex;
@@ -153,23 +178,46 @@ const rows = [
     margin: 0 0 0.4rem;
     font-size: 0.8rem;
     color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
   }
   .tag {
     background: #f5f2eb;
-    padding: 0.15rem 0.5rem;
+    padding: 0.15rem 0.55rem;
     border-radius: 999px;
-    margin-right: 0.4rem;
     font-weight: 600;
+    color: #444;
   }
   .card-title {
     margin: 0 0 0.45rem;
     font-size: 1.05rem;
+    line-height: 1.4;
   }
   .card-desc {
     margin: 0;
     font-size: 0.88rem;
     color: #555;
     line-height: 1.5;
+  }
+  .lp-more-wrap {
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .lp-more-btn {
+    display: inline-block;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid #b83b2a;
+    color: #b83b2a;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lp-more-btn:hover {
+    background: #b83b2a;
+    color: #fff;
   }
   @media (max-width: 768px) {
     .row-grid-3 {
