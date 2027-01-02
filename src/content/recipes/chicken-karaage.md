@@ -8,7 +8,7 @@ servings: 2
 prepMinutes: 15
 cookMinutes: 10
 category: "Main"
-tags: ["popular"]
+tags: [""]
 allergens: ["chicken", "wheat", "soy"]
 ingredients:
   - item: "Boneless, skin-on chicken thighs"
