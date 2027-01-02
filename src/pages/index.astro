@@ -131,22 +131,25 @@ const rows = [
 
 .row-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  border-left: 5px solid #b83b2a;
-  padding-left: 0.9rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #f5f2eb;
+  border-bottom: 2px solid #b83b2a;
+  padding: 0.75rem 1.1rem;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 1.15rem;
 }
 .row-header h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   color: #222;
-  letter-spacing: -0.01em;
 }
 .row-sub {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #555;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #b83b2a;
 }
 
   .row-grid-3 {
